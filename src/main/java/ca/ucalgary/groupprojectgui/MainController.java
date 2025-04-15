@@ -58,10 +58,6 @@ public class MainController {
 
     }
 
-    @FXML
-    void handleSaveAs(ActionEvent event) {
-
-    }
 
     @FXML
     void handleSaveData(ActionEvent event) {

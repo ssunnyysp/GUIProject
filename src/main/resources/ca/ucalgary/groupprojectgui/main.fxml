@@ -19,8 +19,6 @@
                     <items>
                         <MenuItem onAction="#handleLoadData" text="Load File" />
                         <MenuItem onAction="#handleSaveData" text="Save" />
-                        <MenuItem onAction="#handleSaveAs" text="Save As" />
-                        <MenuItem onAction="#handleClose" text="Quit" />
                     </items>
                 </Menu>
                 <Menu text="Help">
