@@ -8,10 +8,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.TextInputDialog;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.util.Optional;
 
 /**
  * Authors: Dakshveer Singh TUT8, Sunny Singh TUT3, Jasnam Singh TUT3
@@ -57,8 +59,25 @@ public class MainController {
 
     @FXML
     void handleAddTeam(ActionEvent event) {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setHeaderText("Enter Team Name:");
+        String teamName = dialog.showAndWait().get();
 
+        if (!teamName.isEmpty()) {
+            String name = teamName.trim();
+            boolean added = data.storeTeamName(name);
+            if (added) {
+                mainDisplayArea.setText("Team added: " + name + "\n");
+            } else {
+                mainDisplayArea.setText("Team already exists.\n");
+            }
+            statusLabel.setText("Team processed.");
+        } else {
+            alertPopUpMessage("Error", "Team could not be added");
+            statusLabel.setText("Team could not be added.");
+        }
     }
+
 
     @FXML
     void handleClose(ActionEvent event) {
@@ -144,6 +163,19 @@ public class MainController {
     @FXML
     void handleViewRoster(ActionEvent event) {
 
+    }
+
+    /**
+     * Displays an error message though a popup window (Since alerts are used throughout the code)
+     * @param header The header text (Unique to each alert)
+     * @param message The content message (Unique to each alert)
+     */
+    private void alertPopUpMessage(String header, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR); //Creates a new alert and sets it to Error type
+        alert.setTitle("An Error Has Occurred"); //Sets the title of the popup window
+        alert.setHeaderText(header); //Sets the header of the popup window from parameter
+        alert.setContentText(message); //Adds the main content to the popup window from parameter
+        alert.showAndWait(); //Shows the alert and waits for user to close it
     }
 
 }
