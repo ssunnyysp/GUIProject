@@ -49,6 +49,36 @@ public class MainController {
 
     @FXML
     void handleAddPlayer(ActionEvent event) {
+        TextInputDialog teamDialog = new TextInputDialog();
+        teamDialog.setHeaderText("Enter Players Team Name: ");
+        String teamName = teamDialog.showAndWait().get();
+
+        if (!teamName.isEmpty()) {
+            String team = teamName.trim();
+            if (!data.checkTeamExists(team)) {
+                mainDisplayArea.setText("Team does not exist. Please Enter Team Name First.");
+                return;
+            }
+
+            TextInputDialog playerDialog = new TextInputDialog();
+            playerDialog.setHeaderText("Enter Player Name: ");
+            String playerName = playerDialog.showAndWait().get();
+
+            if (!playerName.isEmpty()) {
+                String player = playerName.trim();
+                boolean added = data.storePlayer(team, player);
+
+                if (added) {
+                    mainDisplayArea.setText("Player added: " + player + " to Team: " + team + "\n");
+                } else {
+                    mainDisplayArea.setText("Player already exists in this team.\n");
+                }
+                statusLabel.setText("Player processed.");
+            }
+        } else {
+            alertPopUpMessage("Error", "Player could not be added");
+            statusLabel.setText("Player could not be added.");
+        }
 
     }
 
@@ -60,7 +90,7 @@ public class MainController {
     @FXML
     void handleAddTeam(ActionEvent event) {
         TextInputDialog dialog = new TextInputDialog();
-        dialog.setHeaderText("Enter Team Name:");
+        dialog.setHeaderText("Enter Team Name: ");
         String teamName = dialog.showAndWait().get();
 
         if (!teamName.isEmpty()) {
