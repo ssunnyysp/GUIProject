@@ -5,6 +5,7 @@ import ca.ucalgary.groupprojectgui.core.FileLoader;
 import ca.ucalgary.groupprojectgui.core.FileSaver;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.FileChooser;
@@ -30,7 +31,18 @@ public class MainController {
 
     @FXML
     void handleAbout(ActionEvent event) {
-
+        Alert alert = new Alert(Alert.AlertType.INFORMATION); //Creates a new alert and sets it to Information type
+        alert.setTitle("About"); //Sets the title of the popup window
+        alert.setHeaderText("Message"); //Sets the header of the popup window
+        //Adds the main content to the popup window
+        alert.setContentText("""
+                Author: Dakshveer Singh (TUT 8), Sunny Singh (TUT 3), & Jasnam Singh (TUT 3)
+                
+                Date: April 14, 2025
+                Class: CPSC 233
+                
+                This GUI is a NFL Quarterback tracker able to save and load files along with taking inputs from user.""");
+        alert.showAndWait(); //Shows the alert and waits for user to close it
     }
 
     @FXML
