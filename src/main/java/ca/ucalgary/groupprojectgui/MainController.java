@@ -50,7 +50,7 @@ public class MainController {
 
     @FXML
     void handleClose(ActionEvent event) {
-
+        System.exit(0);
     }
 
     @FXML
