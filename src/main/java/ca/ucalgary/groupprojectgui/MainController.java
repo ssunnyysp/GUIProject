@@ -1,11 +1,23 @@
 package ca.ucalgary.groupprojectgui;
 
+import ca.ucalgary.groupprojectgui.core.Data;
+import ca.ucalgary.groupprojectgui.core.FileLoader;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
+
+/**
+ * Authors: Dakshveer Singh TUT8, Sunny Singh TUT3, Jasnam Singh TUT3
+ * Date: April 14, 2025
+ */
 
 public class MainController {
+    private final FileChooser fileChooser = new FileChooser();
 
     @FXML
     private TextArea mainDisplayArea;
@@ -45,6 +57,18 @@ public class MainController {
 
     @FXML
     void handleLoadData(ActionEvent event) {
+        fileChooser.setTitle("Load File");
+        File file = fileChooser.showOpenDialog(new Stage());
+        if (file != null ) {
+            Data loaded = FileLoader.load(file.getAbsolutePath());
+            if (loaded != null) {
+                mainDisplayArea.setText("Data loaded from: " + file.getName());
+                statusLabel.setText("Data loaded successfully");
+            } else {
+                mainDisplayArea.setText("Failed to load data");
+                statusLabel.setText("Load failed");
+            }
+        }
 
     }
 
