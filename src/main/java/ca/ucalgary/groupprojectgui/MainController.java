@@ -2,6 +2,7 @@ package ca.ucalgary.groupprojectgui;
 
 import ca.ucalgary.groupprojectgui.core.Data;
 import ca.ucalgary.groupprojectgui.core.FileLoader;
+import ca.ucalgary.groupprojectgui.core.FileSaver;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -18,6 +19,8 @@ import java.io.File;
 
 public class MainController {
     private final FileChooser fileChooser = new FileChooser();
+    private final Data data = new Data();
+
 
     @FXML
     private TextArea mainDisplayArea;
@@ -85,8 +88,21 @@ public class MainController {
 
     @FXML
     void handleSaveData(ActionEvent event) {
-
+        File file = fileChooser.showSaveDialog(new Stage());
+        if (file != null) {
+            boolean success = FileSaver.save(file.getAbsolutePath(), data);
+            if (success) {
+                mainDisplayArea.setText("Data saved successfully to: " + file.getName());
+            } else {
+                mainDisplayArea.setText("Failed to save data");
+            }
+            statusLabel.setText("Save attempted");
+        } else {
+            mainDisplayArea.setText("File saving cancelled");
+            statusLabel.setText("No file selected");
+        }
     }
+
 
     @FXML
     void handleSomeCollege(ActionEvent event) {
