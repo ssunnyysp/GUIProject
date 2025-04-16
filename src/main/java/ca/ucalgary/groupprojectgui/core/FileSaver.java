@@ -30,7 +30,7 @@ public class FileSaver {
                     Statistics stats = teamPlayers.get(playerName);
 
                     // Write the player's data as a CSV row
-                    writer.write(String.format("%s,%s,%d,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.2f,%d,%d,%d,%d,%d,%s\n",
+                    writer.write(String.format("%s,%s,%s,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.2f,%d,%d,%d,%d,%d,%s\n",
                             teamName,                // Team name
                             playerName,              // Player name
                             stats.getDateOfBirth(),  // Player's date of birth
