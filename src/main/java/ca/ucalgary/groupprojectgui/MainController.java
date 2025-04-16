@@ -14,6 +14,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.util.HashMap;
 import java.util.Optional;
 
 /**
@@ -251,8 +252,49 @@ public class MainController {
 
 
     @FXML
-    void handleSomeCollege(ActionEvent event) {
+    void handleSameCollege(ActionEvent event) {
+        TextInputDialog collegeDialog = new TextInputDialog();
+        //prompts user to enter name
+        collegeDialog.setHeaderText("Enter College Name:");
+        Optional<String> result = collegeDialog.showAndWait();
 
+        if (result.isPresent() && !result.get().isEmpty()) {
+            String college = result.get().trim();
+            StringBuilder output = new StringBuilder();
+
+            //search through all teams and players as entered in data
+            HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
+            boolean found = false;
+
+            for (String teamName : allTeams.keySet()) {
+                HashMap<String, Statistics> teamPlayers = allTeams.get(teamName);
+
+                for (String playerName : teamPlayers.keySet()) {
+                    Statistics stats = teamPlayers.get(playerName);
+                    if (stats != null && stats.getCollege() != null &&
+                            //ignores cases for easier identification and to account for user error
+                            stats.getCollege().equalsIgnoreCase(college)) {
+                        output.append(playerName).append(" (").append(teamName).append(")\n");
+                        found = true;
+                    }
+                }
+            }
+            //outputs statements when same college is found
+            if (found) {
+                mainDisplayArea.setText("Quarterbacks from " + college + ":\n" + output.toString());
+                statusLabel.setText("Found quarterbacks from " + college);
+            }
+            //output a print statement when no matching colleges are found
+            else {
+                mainDisplayArea.setText("No quarterbacks found from " + college);
+                statusLabel.setText("No matching quarterbacks found");
+            }
+        }
+        //error handling when no college name is entered in the field in the scenebuilder
+        else {
+            alertPopUpMessage("Error", "Please enter a college name");
+            statusLabel.setText("College input cancelled");
+        }
     }
 
     @FXML
