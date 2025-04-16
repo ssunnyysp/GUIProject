@@ -265,7 +265,37 @@ public class MainController {
 
     @FXML
     void handleQuarterbackInterceptions(ActionEvent event) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Quarterbacks with the most Interceptions: \n");
+        String maxQB = null;
+        String teamName = null;
+        int maxIntcpts = -1;
+        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();
 
+        for (String team : teams.keySet()) {
+            HashMap<String,Statistics> players = teams.get(team);
+            for (String player : players.keySet()) {
+                Statistics stats = players.get(player);
+                if (stats != null){
+                    int intcpts = stats.getInterceptionsThrown();
+                    if (intcpts > maxIntcpts) {
+                        maxIntcpts = intcpts;
+                        maxQB = player;
+                        teamName = team;
+                    }
+                }
+            }
+        }
+
+        if (maxQB != null) {
+            sb.append("\n"+ maxQB + "from" + teamName +": " + maxIntcpts + "\n");
+            mainDisplayArea.setText(sb.toString());
+            statusLabel.setText("Displayed QB with most interceptions.");
+        }
+        else {
+            mainDisplayArea.setText("No interceptions found.");
+            statusLabel.setText("No data found.");
+        }
     }
 
     @FXML
@@ -290,6 +320,7 @@ public class MainController {
                 }
             }
         }
+
         boolean sameJersey = false;
         for (int jersey : jerseyMap.keySet()) {
             List<String> jerseyPlayers = jerseyMap.get(jersey);
