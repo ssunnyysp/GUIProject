@@ -14,6 +14,9 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -251,23 +254,182 @@ public class MainController {
 
 
     @FXML
-    void handleSomeCollege(ActionEvent event) {
+    void handleSameCollege(ActionEvent event) {
+        TextInputDialog collegeDialog = new TextInputDialog();
+        //prompts user to enter name
+        collegeDialog.setHeaderText("Enter College Name:");
+        Optional<String> result = collegeDialog.showAndWait();
 
+        if (result.isPresent() && !result.get().isEmpty()) {
+            String college = result.get().trim();
+            StringBuilder output = new StringBuilder();
+
+            //search through all teams and players as entered in data
+            HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
+            boolean found = false;
+
+            for (String teamName : allTeams.keySet()) {
+                HashMap<String, Statistics> teamPlayers = allTeams.get(teamName);
+
+                for (String playerName : teamPlayers.keySet()) {
+                    Statistics stats = teamPlayers.get(playerName);
+                    if (stats != null && stats.getCollege() != null &&
+                            //ignores cases for easier identification and to account for user error
+                            stats.getCollege().equalsIgnoreCase(college)) {
+                        output.append(playerName).append(" (").append(teamName).append(")\n");
+                        found = true;
+                    }
+                }
+            }
+            //outputs statements when same college is found
+            if (found) {
+                mainDisplayArea.setText("Quarterbacks from " + college + ":\n" + output.toString());
+                statusLabel.setText("Found quarterbacks from " + college);
+            }
+            //output a print statement when no matching colleges are found
+            else {
+                mainDisplayArea.setText("No quarterbacks found from " + college);
+                statusLabel.setText("No matching quarterbacks found");
+            }
+        }
+        //error handling when no college name is entered in the field in the scenebuilder
+        else {
+            alertPopUpMessage("Error", "Please enter a college name");
+            statusLabel.setText("College input cancelled");
+        }
     }
 
     @FXML
     void handleSuperbowlQuarterback(ActionEvent event) {
+        StringBuilder sb = new StringBuilder();
+        //landing/default page for the superbowl winners
+        sb.append("Super Bowl Winning Quarterbacks:\n");
+        //adds a dotted line below the title by default(design choice)
+        sb.append("--------------------------------\n");
 
+        boolean foundWinners = false;
+
+        //gets all teams and players from the data
+        HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
+
+        for (String teamName : allTeams.keySet()) {
+            HashMap<String, Statistics> teamPlayers = allTeams.get(teamName);
+
+            for (String playerName : teamPlayers.keySet()) {
+                Statistics stats = teamPlayers.get(playerName);
+
+                //checks and displays player name and team if player has won at least one Super Bowl
+                if (stats != null && stats.getSuperBowlsWon() > 0) {
+                    sb.append(String.format("%s (%s) - %d Super Bowl(s) won\n",
+                            playerName,
+                            teamName,
+                            stats.getSuperBowlsWon()));
+                    foundWinners = true;
+                }
+            }
+        }
+        //scenerio where no winning QBs entered in data
+        if (!foundWinners) {
+            sb.append("No Super Bowl winning quarterbacks found in database.");
+        }
+        //output when no QB with wins is entered into data
+        mainDisplayArea.setText(sb.toString());
+        statusLabel.setText(foundWinners ? "Displayed Super Bowl winners" : "No winners found");
     }
 
     @FXML
     void handleTopFiveQuarterbacks(ActionEvent event) {
+        //get all quarterbacks with their passing yards
+        HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
+        List<QBPassingYards> allQBs = new ArrayList<>();
 
+        //collect all quarterbacks and their passing yards
+        for (String teamName : allTeams.keySet()) {
+            HashMap<String, Statistics> teamPlayers = allTeams.get(teamName);
+            for (String playerName : teamPlayers.keySet()) {
+                Statistics stats = teamPlayers.get(playerName);
+                if (stats != null) {
+                    allQBs.add(new QBPassingYards(playerName, teamName, stats.getPassingYards()));
+                }
+            }
+        }
+
+        //sort by passing yards by descending order
+        allQBs.sort((qb1, qb2) -> Integer.compare(qb2.passingYards, qb1.passingYards));
+
+        //output
+        StringBuilder sb = new StringBuilder();
+        //landing/default page for the superbowl winners
+        sb.append("Top 5 Quarterbacks by Passing Yards:\n");
+        //adds a dotted line below the title by default(design choice)
+        sb.append("---------------------------------\n");
+
+        //display top 5 or all if less than 5 exist
+        int count = Math.min(5, allQBs.size());
+        //error handling if no QB stat is entered
+        if (count == 0) {
+            sb.append("No quarterback statistics available");
+            statusLabel.setText("No QB stats found");
+        } else {
+            for (int i = 0; i < count; i++) {
+                QBPassingYards qb = allQBs.get(i);
+                sb.append(String.format("%d. %s (%s) - %,d yards\n",
+                        i+1,
+                        qb.playerName,
+                        qb.teamName,
+                        qb.passingYards));
+            }
+            statusLabel.setText("Displayed top 5 QBs by passing yards");
+        }
+
+        mainDisplayArea.setText(sb.toString());
+    }
+
+    //helper class to hold QB info for sorting
+    private static class QBPassingYards {
+        String playerName;
+        String teamName;
+        int passingYards;
+
+        public QBPassingYards(String playerName, String teamName, int passingYards) {
+            this.playerName = playerName;
+            this.teamName = teamName;
+            this.passingYards = passingYards;
+        }
     }
 
     @FXML
     void handleViewInjured(ActionEvent event) {
+        StringBuilder sb = new StringBuilder();
+        //landing/default page for the superbowl winners
+        sb.append("Currently Injured Quarterbacks:\n");
+        //adds a dotted line below the title by default(design choice)
+        sb.append("-----------------------------\n");
 
+        boolean foundInjured = false;
+
+        //get all teams and players from the data
+        HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
+
+        for (String teamName : allTeams.keySet()) {
+            HashMap<String, Statistics> teamPlayers = allTeams.get(teamName);
+            for (String playerName : teamPlayers.keySet()) {
+                Statistics stats = teamPlayers.get(playerName);
+
+                //checks and displays if player is injured
+                if (stats != null && stats.isInjured() != null &&
+                        stats.isInjured().equalsIgnoreCase("yes")) {
+                    sb.append(String.format("- %s (%s)\n", playerName, teamName));
+                    foundInjured = true;
+                }
+            }
+        }
+        //output for no injured QB
+        if (!foundInjured) {
+            sb.append("No injured quarterbacks found in database.");
+        }
+        mainDisplayArea.setText(sb.toString());
+        statusLabel.setText(foundInjured ? "Displayed injured QBs" : "No injured QBs found");
     }
 
     @FXML
