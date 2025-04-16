@@ -263,23 +263,27 @@ public class MainController {
         }
     }
 
+    /**
+     * handles action to find quarterback with the most interceptions
+     * @param event triggered when the "Most Quarterback Interceptions" is clicked
+     */
     @FXML
     void handleQuarterbackInterceptions(ActionEvent event) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Quarterbacks with the most Interceptions: \n");
+        StringBuilder sb = new StringBuilder();                                             // initialzing string builder for output
+        sb.append("Quarterbacks with the most Interceptions: \n");                          // displaying initial message
         sb.append("---------------------------------------------\n");
-        String maxQB = null;
+        String maxQB = null;                                                                // initializing variables
         String teamName = null;
         int maxIntcpts = -1;
-        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();
+        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();              // storing all the teams
 
-        for (String team : teams.keySet()) {
-            HashMap<String,Statistics> players = teams.get(team);
-            for (String player : players.keySet()) {
-                Statistics stats = players.get(player);
+        for (String team : teams.keySet()) {                                                // iterating through the teams
+            HashMap<String,Statistics> players = teams.get(team);                           // storing all the players
+            for (String player : players.keySet()) {                                        // iterating through the players
+                Statistics stats = players.get(player);                                     // storing their statistics
                 if (stats != null){
-                    int intcpts = stats.getInterceptionsThrown();
-                    if (intcpts > maxIntcpts) {
+                    int intcpts = stats.getInterceptionsThrown();                           // getting the interceptions statstic
+                    if (intcpts > maxIntcpts) {                                             // replacing max intercept value
                         maxIntcpts = intcpts;
                         maxQB = player;
                         teamName = team;
@@ -288,14 +292,14 @@ public class MainController {
             }
         }
 
-        if (maxQB != null) {
+        if (maxQB != null) {                                                                // displaying output
             sb.append("\n"+ maxQB + " from " + teamName +": " + maxIntcpts + "\n");
             mainDisplayArea.setText(sb.toString());
-            statusLabel.setText("Displayed QB with most interceptions.");
+            statusLabel.setText("Displayed QB with most interceptions.");                   // updating status
         }
-        else {
+        else {                                                                              // display message for no data
             mainDisplayArea.setText("No interceptions found.");
-            statusLabel.setText("No data found.");
+            statusLabel.setText("No data found.");                                          // updating status
         }
     }
 
