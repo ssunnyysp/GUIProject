@@ -34,6 +34,7 @@ public class Menu {
         options.add("View Quarterbacks who have won a Superbowl");
         options.add("View Quarterbacks with the same Jersey Number");
         options.add("View Quarterback with Most Interceptions Thrown");
+        options.add("View Quarterback who has been sacked the most");
         options.add("Load");
         options.add("Save");
     }
@@ -107,6 +108,7 @@ public class Menu {
             case 11 -> MenuMostInterceptions();
             case 12 -> Load();
             case 13 -> Save();
+            case 14 -> MenuMostSacked();
             default -> System.out.printf("Invalid %d option%n\n", option);
         }
     }
@@ -464,6 +466,36 @@ public class Menu {
             System.out.println("Player " + playerName + " of team " + teamName + " statistics added.");
         } else { //Handles all cases where player already has statistics
             System.out.println("Failed to add player " + playerName + " statistics to team.");
+        }
+    }
+
+    public void MenuMostSacked(){
+        String mostSackedQB = null;
+        int maxSacks = -1;
+        String teamName = null;
+        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();
+
+        for (String team : teams.keySet()) {
+            HashMap<String,Statistics> players = teams.get(team);
+            for (String player : players.keySet()){
+                Statistics stats = players.get(player);
+                if (stats != null){
+                    int sacks = stats.getTimesSacked();
+                    if (sacks > maxSacks){
+                        maxSacks = sacks;
+                        teamName = team;
+                        mostSackedQB = player;
+                    }
+                }
+            }
+        }
+
+        if (mostSackedQB != null){
+            System.out.println("Quarterback who has been sacked the most: ");
+            System.out.println(mostSackedQB + " from " + teamName " : " + maxSacks + " sacks");
+        }
+        else {
+            System.out.println("No data available for sacks.");
         }
     }
 
