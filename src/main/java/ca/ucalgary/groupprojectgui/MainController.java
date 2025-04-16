@@ -267,6 +267,7 @@ public class MainController {
     void handleQuarterbackInterceptions(ActionEvent event) {
         StringBuilder sb = new StringBuilder();
         sb.append("Quarterbacks with the most Interceptions: \n");
+        sb.append("---------------------------------------------\n");
         String maxQB = null;
         String teamName = null;
         int maxIntcpts = -1;
@@ -302,6 +303,7 @@ public class MainController {
     void handleSameJerseyQuarterbacks(ActionEvent event) {
         StringBuilder sb = new StringBuilder();
         sb.append("Quarterbacks with same Jersey: \n");
+        sb.append("-----------------------------------\n");
 
         HashMap<Integer, List<String>> jerseyMap = new HashMap<>();
         HashMap<String, HashMap<String,Statistics>> teams = data.getAllTeams();
