@@ -29,7 +29,7 @@ public class MainGUI extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MainGUI.class.getResource("main.fxml")); //Loads .fxml file for the GUI layout
-        Scene scene = new Scene(fxmlLoader.load(), 1000, 1000); //Creates a scene of set dimensions
+        Scene scene = new Scene(fxmlLoader.load(), 1000, 600); //Creates a scene of set dimensions
         stage.setTitle("NFL QuarterBack Tracker"); //Sets the title of the GUI
         stage.setScene(scene); //Sets the scene for the stage
         stage.show(); //Displays the GUi

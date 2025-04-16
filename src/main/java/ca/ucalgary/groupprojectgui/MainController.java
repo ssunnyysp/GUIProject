@@ -237,10 +237,6 @@ public class MainController {
         System.exit(0);
     }
 
-    @FXML
-    void handleFAQ(ActionEvent event) {
-
-    }
 
     /**
      * Handles action to load in file
@@ -249,6 +245,10 @@ public class MainController {
      */
     @FXML
     void handleLoadData(ActionEvent event) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION); //Create new alert type of information
+        alert.setTitle("Load Data"); //Sets title
+        alert.setHeaderText("Only .csv files will be loaded."); //Sets headers
+        alert.showAndWait(); //Shows and waits for user input
         fileChooser.setTitle("Load File"); //Sets file chooser title
         File file = fileChooser.showOpenDialog(new Stage()); //Open file chooser in a new state and stores file into a variable
         if (file != null ) { //Checks if file was selected
@@ -361,6 +361,10 @@ public class MainController {
      */
     @FXML
     void handleSaveData(ActionEvent event) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION); //Create new alert type of information
+        alert.setTitle("Save Data"); //Sets title
+        alert.setHeaderText("Only .csv files will be saved."); //Sets header
+        alert.showAndWait(); //Shows and waits for user input
         fileChooser.setTitle("Save File"); //Sets file chooser title
         File file = fileChooser.showSaveDialog(new Stage()); //Open file chooser in a new state to name and save data
         if (file != null) { //Checks if file was selected to created
