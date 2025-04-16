@@ -270,7 +270,47 @@ public class MainController {
 
     @FXML
     void handleSameJerseyQuarterbacks(ActionEvent event) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Quarterbacks with same Jersey: \n");
 
+        HashMap<Integer, List<String>> jerseyMap = new HashMap<>();
+        HashMap<String, HashMap<String,Statistics>> teams = data.getAllTeams();
+
+        for (String team : teams.keySet()) {
+            HashMap<String,Statistics> players = teams.get(team);
+
+            for (String player : players.keySet()) {
+                Statistics stats = players.get(player);
+
+                if (stats != null) {
+                    int jerseyNumber = stats.getJerseyNumber();
+                    String playerName = player + " from " + team;
+                    jerseyMap.putIfAbsent(jerseyNumber, new ArrayList<>());
+                    jerseyMap.get(jerseyNumber).add(playerName);
+                }
+            }
+        }
+        boolean sameJersey = false;
+        for (int jersey : jerseyMap.keySet()) {
+            List<String> jerseyPlayers = jerseyMap.get(jersey);
+            if (jerseyPlayers.size() >= 2) {
+                sameJersey = true;
+                sb.append("Jersey number ").append(jersey).append(":\n");
+                for (String jerseyPlayer : jerseyPlayers) {
+                    sb.append(jerseyPlayer).append("\n");
+                }
+                sb.append("\n");
+            }
+        }
+
+        if (sameJersey) {
+            mainDisplayArea.setText(sb.toString());
+            statusLabel.setText("Successfully displayed same Jerseys.");
+        }
+        else {
+            mainDisplayArea.setText("There are no players with the same Jersey.");
+            statusLabel.setText("No duplicate jerseys found.");
+        }
     }
 
     /**
