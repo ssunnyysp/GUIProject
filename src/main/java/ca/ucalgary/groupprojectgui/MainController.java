@@ -665,23 +665,27 @@ public class MainController {
         }
     }
 
+    /**
+     * handles action to view most sacked quarterback
+     * @param event triggered when Most Sacked Quarterback is clicked
+     */
     @FXML
     void handleMostSackedQB(ActionEvent event) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Quarterbacks who have been sacked the most: \n");
+        StringBuilder sb = new StringBuilder();                                                 // initializing string builder for output
+        sb.append("Quarterbacks who have been sacked the most: \n");                            // displaying initial message
         sb.append("----------------------------------------------\n");
-        String mostSackedQB = null;
+        String mostSackedQB = null;                                                             // initializing variables
         String teamName = null;
         int maxSacks = -1;
-        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();
+        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();                  // storing all the teams
 
-        for (String team : teams.keySet()) {
-            HashMap<String,Statistics> players = teams.get(team);
-            for (String player : players.keySet()) {
-                Statistics stats = players.get(player);
+        for (String team : teams.keySet()) {                                                    // iterating through the teams
+            HashMap<String,Statistics> players = teams.get(team);                               // storing all the players
+            for (String player : players.keySet()) {                                            // iterating through the players
+                Statistics stats = players.get(player);                                         // storing player statistics
                 if (stats != null){
-                    int sacks = stats.getTimesSacked();
-                    if (sacks > maxSacks) {
+                    int sacks = stats.getTimesSacked();                                         // storing the sacks statistic
+                    if (sacks > maxSacks) {                                                     // replacing for the max number of sacks
                         maxSacks = sacks;
                         teamName = team;
                         mostSackedQB = player;
@@ -690,12 +694,12 @@ public class MainController {
             }
         }
 
-        if (mostSackedQB != null) {
+        if (mostSackedQB != null) {                                                             // displaying most sacked quarterbacks message
             sb.append("Most Sacked QB: " + mostSackedQB + " from " + teamName + " : " + maxSacks + "\n");
             mainDisplayArea.setText(sb.toString());
             statusLabel.setText("Most Sacked QB displayed.");
         }
-        else {
+        else {                                                                                  // displaying message for no data
             mainDisplayArea.setText("No data available for sacks.");
             statusLabel.setText("No data available.");
         }
