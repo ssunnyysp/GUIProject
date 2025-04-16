@@ -23,7 +23,6 @@
                 </Menu>
                 <Menu text="Help">
                     <items>
-                        <MenuItem onAction="#handleFAQ" text="FAQ" />
                         <MenuItem onAction="#handleAbout" text="About" />
                     </items>
                 </Menu>
