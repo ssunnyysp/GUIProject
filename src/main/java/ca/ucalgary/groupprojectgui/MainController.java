@@ -299,7 +299,40 @@ public class MainController {
 
     @FXML
     void handleSuperbowlQuarterback(ActionEvent event) {
+        StringBuilder sb = new StringBuilder();
+        //landing/default page for the superbowl winners
+        sb.append("Super Bowl Winning Quarterbacks:\n");
+        //adds a dotted line below the title by default(design choice)
+        sb.append("--------------------------------\n");
 
+        boolean foundWinners = false;
+
+        //gets all teams and players from the data
+        HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
+
+        for (String teamName : allTeams.keySet()) {
+            HashMap<String, Statistics> teamPlayers = allTeams.get(teamName);
+
+            for (String playerName : teamPlayers.keySet()) {
+                Statistics stats = teamPlayers.get(playerName);
+
+                //checks and displays player name and team if player has won at least one Super Bowl
+                if (stats != null && stats.getSuperBowlsWon() > 0) {
+                    sb.append(String.format("%s (%s) - %d Super Bowl(s) won\n",
+                            playerName,
+                            teamName,
+                            stats.getSuperBowlsWon()));
+                    foundWinners = true;
+                }
+            }
+        }
+        //scenerio where no winning QBs entered in data
+        if (!foundWinners) {
+            sb.append("No Super Bowl winning quarterbacks found in database.");
+        }
+        //output when no QB with wins is entered into data
+        mainDisplayArea.setText(sb.toString());
+        statusLabel.setText(foundWinners ? "Displayed Super Bowl winners" : "No winners found");
     }
 
     @FXML
