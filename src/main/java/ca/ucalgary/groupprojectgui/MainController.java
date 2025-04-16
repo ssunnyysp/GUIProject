@@ -3,6 +3,7 @@ package ca.ucalgary.groupprojectgui;
 import ca.ucalgary.groupprojectgui.core.Data;
 import ca.ucalgary.groupprojectgui.core.FileLoader;
 import ca.ucalgary.groupprojectgui.core.FileSaver;
+import ca.ucalgary.groupprojectgui.core.Statistics;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -69,7 +70,7 @@ public class MainController {
                 boolean added = data.storePlayer(team, player);
 
                 if (added) {
-                    mainDisplayArea.setText("Player added: " + player + " to Team: " + team + "\n");
+                    mainDisplayArea.setText("Player added: " + player + " to " + team + "\n");
                 } else {
                     mainDisplayArea.setText("Player already exists in this team.\n");
                 }
@@ -84,7 +85,91 @@ public class MainController {
 
     @FXML
     void handleAddStatistics(ActionEvent event) {
+        TextInputDialog teamDialog = new TextInputDialog();
+        teamDialog.setHeaderText("Enter Team Name:");
+        String teamName = teamDialog.showAndWait().get();
 
+        if (!teamName.isEmpty()) {
+            String team = teamName.trim();
+
+            if (!data.checkTeamExists(team)) {
+                mainDisplayArea.setText("Team does not exist. Please enter Team Name First.");
+                return;
+            }
+
+            TextInputDialog playerDialog = new TextInputDialog();
+            playerDialog.setHeaderText("Enter Player Name:");
+            String playerName = playerDialog.showAndWait().get();
+
+            if (!playerName.isEmpty()) {
+                String player = playerName.trim();
+                boolean added = data.storePlayer(team, player);
+
+                if (added) {
+                    mainDisplayArea.setText("Player does not exist in this team.");
+                    return;
+                }
+
+                try {
+                    String dateOfBirth = getInput("Enter Date of Birth:");
+                    int jerseyNumber = Integer.parseInt(getInput("Player's Jersey Number (Latest Season):"));
+                    String collegePlayedFor = getInput("College Played For:");
+                    int gamesPlayed = Integer.parseInt(getInput("Enter Number of Games Played (Career):"));
+                    int seasonsPlayed = Integer.parseInt(getInput("Enter Number of Season Played (Career):"));
+                    int teamsPlayedFor = Integer.parseInt(getInput("Enter Number of Teams Played for (Career):"));
+                    int passingYards = Integer.parseInt(getInput("Enter Passing Yards (Latest Season):"));
+                    int passingTouchdowns = Integer.parseInt(getInput("Enter Passing Touchdowns (Latest Season):"));
+                    int completedPasses = Integer.parseInt(getInput("Enter Number of Completed Passes (Latest Season):"));
+                    int interceptionsThrown = Integer.parseInt(getInput("Enter Number of Interceptions Thrown (Latest Season):"));
+                    int timesSacked = Integer.parseInt(getInput("Enter Number of Times Sacked (Latest Season):"));
+                    double averageYardsPerAttempt = Double.parseDouble(getInput("Enter Average Yards per Attempt (Latest Season):"));
+                    int longestCompletedPass = Integer.parseInt(getInput("Enter Longest Completed Pass (Latest Season):"));
+                    int latestSeasonWins = Integer.parseInt(getInput("Enter Wins (Latest Season):"));
+                    int careerWins = Integer.parseInt(getInput("Enter Wins (Career):"));
+                    int playoffAppearances = Integer.parseInt(getInput("Enter Number of Playoff Appearances (Career):"));
+                    int superBowlsWon = Integer.parseInt(getInput("Enter Number of SuperBowls won (Career):"));
+                    String isInjured = getInput("Is the player injured? (Yes or No):");
+
+                    Statistics stats = new Statistics(dateOfBirth, collegePlayedFor, jerseyNumber, gamesPlayed, seasonsPlayed,
+                            teamsPlayedFor, passingYards, passingTouchdowns, completedPasses, interceptionsThrown, timesSacked,
+                            averageYardsPerAttempt, longestCompletedPass, latestSeasonWins, careerWins,
+                            playoffAppearances, superBowlsWon, isInjured);
+
+                    boolean updated = data.addPlayerStatistics(team, player, stats);
+
+                    if (updated) {
+                        mainDisplayArea.setText("Statistics added for player " + player + " in team" + team);
+                    } else {
+                        mainDisplayArea.setText("Failed to add statistics.");
+                    }
+
+                } catch (NumberFormatException e) {
+                    mainDisplayArea.setText("Invalid number format. Please enter valid numerical values.");
+                    statusLabel.setText("Invalid numerical value.");
+                    alertPopUpMessage("Error", "Invalid number format. Please enter valid numerical values.");
+                }
+            }
+        }
+        statusLabel.setText("Add statistics completed.");
+    }
+
+    private String getInput(String prompt) {
+        while (true) {
+            TextInputDialog inputDialog = new TextInputDialog();
+            inputDialog.setHeaderText(prompt);
+            String result = inputDialog.showAndWait().get();
+
+            if (!result.isEmpty()) {
+                String trimmed = result.trim();
+                if (!trimmed.isEmpty()) {
+                    return trimmed;
+                } else {
+                    alertPopUpMessage("Invalid Input", "Input cannot be empty. Please try again.");
+                }
+            } else {
+                alertPopUpMessage("Cancelled", "Input invalid. Please try again.");
+            }
+        }
     }
 
     @FXML
