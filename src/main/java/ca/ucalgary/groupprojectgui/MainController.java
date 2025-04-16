@@ -299,22 +299,26 @@ public class MainController {
         }
     }
 
+    /**
+     * handles action to display players with same jersey
+     * @param event triggered when "Same Jersey Quarterback" is clicked
+     */
     @FXML
     void handleSameJerseyQuarterbacks(ActionEvent event) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Quarterbacks with same Jersey: \n");
+        StringBuilder sb = new StringBuilder();                                                 // initializing string builder for output
+        sb.append("Quarterbacks with same Jersey: \n");                                         // displaying initial message
         sb.append("-----------------------------------\n");
 
-        HashMap<Integer, List<String>> jerseyMap = new HashMap<>();
-        HashMap<String, HashMap<String,Statistics>> teams = data.getAllTeams();
+        HashMap<Integer, List<String>> jerseyMap = new HashMap<>();                             // creating a map to store all the jerseys
+        HashMap<String, HashMap<String,Statistics>> teams = data.getAllTeams();                 // storing all the teams
 
-        for (String team : teams.keySet()) {
-            HashMap<String,Statistics> players = teams.get(team);
+        for (String team : teams.keySet()) {                                                    // iterating through the teams
+            HashMap<String,Statistics> players = teams.get(team);                               // storing all the players
 
-            for (String player : players.keySet()) {
-                Statistics stats = players.get(player);
+            for (String player : players.keySet()) {                                            // iterating through the players
+                Statistics stats = players.get(player);                                         // stored player's statistics
 
-                if (stats != null) {
+                if (stats != null) {                                                            // adding jerseys into the map
                     int jerseyNumber = stats.getJerseyNumber();
                     String playerName = player + " from " + team;
                     jerseyMap.putIfAbsent(jerseyNumber, new ArrayList<>());
@@ -323,24 +327,24 @@ public class MainController {
             }
         }
 
-        boolean sameJersey = false;
-        for (int jersey : jerseyMap.keySet()) {
-            List<String> jerseyPlayers = jerseyMap.get(jersey);
-            if (jerseyPlayers.size() >= 2) {
-                sameJersey = true;
-                sb.append("Jersey number ").append(jersey).append(":\n");
-                for (String jerseyPlayer : jerseyPlayers) {
-                    sb.append(jerseyPlayer).append("\n");
+        boolean sameJersey = false;                                                             // initializing variable for when same jersey is found
+        for (int jersey : jerseyMap.keySet()) {                                                 // iterating through the maps
+            List<String> jerseyPlayers = jerseyMap.get(jersey);                                 // storing players into map
+            if (jerseyPlayers.size() >= 2) {                                                    // checking if duplicated exist
+                sameJersey = true;                                                              // updating duplicate variable
+                sb.append("Jersey number ").append(jersey).append(":\n");                       // storing duplicate values into output
+                for (String jerseyPlayer : jerseyPlayers) {                                     // iterating through duplicate values
+                    sb.append(jerseyPlayer).append("\n");                                       // storing player name for output
                 }
                 sb.append("\n");
             }
         }
 
-        if (sameJersey) {
+        if (sameJersey) {                                                                       // displaying output
             mainDisplayArea.setText(sb.toString());
             statusLabel.setText("Successfully displayed same Jerseys.");
         }
-        else {
+        else {                                                                                  // display message for no duplicates
             mainDisplayArea.setText("There are no players with the same Jersey.");
             statusLabel.setText("No duplicate jerseys found.");
         }
