@@ -272,8 +272,65 @@ public class MainController {
 
     @FXML
     void handleViewPlayerStats(ActionEvent event) {
+        TextInputDialog teamDialog = new TextInputDialog();
+        teamDialog.setHeaderText("Enter Team Name:");
+        String teamName = teamDialog.showAndWait().get();
 
+        if (!teamName.isEmpty()) {
+            String team = teamName.trim();
+
+            if (!data.checkTeamExists(team)) {
+                mainDisplayArea.setText("Team does not exist. Please enter Team Name First.");
+                return;
+            }
+
+            TextInputDialog playerDialog = new TextInputDialog();
+            playerDialog.setHeaderText("Enter Player Name: ");
+            String playerName = playerDialog.showAndWait().get();
+
+            if (!playerName.isEmpty()) {
+                String player = playerName.trim();
+                boolean added = data.storePlayer(team, player);
+
+                if (!added) {
+                    Statistics stats = data.getPlayerStatistics(team, player);
+                    if (stats == null) {
+                        mainDisplayArea.setText("No statistics found for player: " + player + "");
+                        statusLabel.setText("No statistics available.");
+                    } else {
+                        mainDisplayArea.setText("Statistics for " + player + "\n"
+                                        + "Date of Birth: " + stats.getDateOfBirth() + "\n"
+                                         + "College: " + stats.getCollege() + "\n"
+                                        + "Jersey Number: " + stats.getJerseyNumber() + "\n"
+                                        + "Games Played: " + stats.getGamesPlayed() + "\n"
+                                        + "Seasons Played: " + stats.getSeasonsPlayed() + "\n"
+                                        + "Teams Played For: " + stats.getTeamsPlayedFor() + "\n"
+                                        + "Passing Yards: " + stats.getPassingYards() + "\n"
+                                        + "Passing Touchdowns: " + stats.getPassingTouchdowns() + "\n"
+                                        + "Completed Passes: " + stats.getCompletedPasses() + "\n"
+                                        + "Interceptions Thrown: " + stats.getInterceptionsThrown() + "\n"
+                                        + "Times Sacked: " + stats.getTimesSacked() + "\n"
+                                        + "Average Yards Per Attempt: " + stats.getAverageYardsPerAttempt() + "\n"
+                                        + "Longest Completed Pass: " + stats.getLongestCompletedPass() + "\n"
+                                        + "Wins (Latest Season): " + stats.getLatestSeasonWins() + "\n"
+                                        + "Career Wins: " + stats.getCareerWins() + "\n"
+                                        + "Playoff Appearances: " + stats.getPlayoffAppearances() + "\n"
+                                        + "Super Bowls Won: " + stats.getSuperBowlsWon() + "\n"
+                                        + "Is Injured: " + stats.isInjured());
+                        statusLabel.setText("Player statistics displayed.");
+                    }
+                } else {
+                    mainDisplayArea.setText("Player does not exists in this team. Please enter Player Name First.");
+                    return;
+                }
+                statusLabel.setText("Player processed.");
+            }
+        } else {
+            alertPopUpMessage("Error", "Statistics could not be viewed. Please try again.");
+            statusLabel.setText("Statistics could not be viewed.");
+        }
     }
+
 
     @FXML
     void handleViewRoster(ActionEvent event) {
