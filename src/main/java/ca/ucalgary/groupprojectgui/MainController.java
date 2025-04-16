@@ -404,7 +404,7 @@ public class MainController {
                     Statistics stats = teamPlayers.get(playerName);
                     if (stats != null && stats.getCollege() != null &&
                             //ignores cases for easier identification and to account for user error
-                            stats.getCollege().equalsIgnoreCase(college)) {
+                            stats.getCollege().trim().equalsIgnoreCase(college)) {
                         output.append(playerName).append(" (").append(teamName).append(")\n");
                         found = true;
                     }
