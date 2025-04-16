@@ -263,14 +263,95 @@ public class MainController {
         }
     }
 
+    /**
+     * handles action to find quarterback with the most interceptions
+     * @param event triggered when the "Most Quarterback Interceptions" is clicked
+     */
     @FXML
     void handleQuarterbackInterceptions(ActionEvent event) {
+        StringBuilder sb = new StringBuilder();                                             // initialzing string builder for output
+        sb.append("Quarterbacks with the most Interceptions: \n");                          // displaying initial message
+        sb.append("---------------------------------------------\n");
+        String maxQB = null;                                                                // initializing variables
+        String teamName = null;
+        int maxIntcpts = -1;
+        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();              // storing all the teams
 
+        for (String team : teams.keySet()) {                                                // iterating through the teams
+            HashMap<String,Statistics> players = teams.get(team);                           // storing all the players
+            for (String player : players.keySet()) {                                        // iterating through the players
+                Statistics stats = players.get(player);                                     // storing their statistics
+                if (stats != null){
+                    int intcpts = stats.getInterceptionsThrown();                           // getting the interceptions statstic
+                    if (intcpts > maxIntcpts) {                                             // replacing max intercept value
+                        maxIntcpts = intcpts;
+                        maxQB = player;
+                        teamName = team;
+                    }
+                }
+            }
+        }
+
+        if (maxQB != null) {                                                                // displaying output
+            sb.append("\n"+ maxQB + " from " + teamName +": " + maxIntcpts + "\n");
+            mainDisplayArea.setText(sb.toString());
+            statusLabel.setText("Displayed QB with most interceptions.");                   // updating status
+        }
+        else {                                                                              // display message for no data
+            mainDisplayArea.setText("No interceptions found.");
+            statusLabel.setText("No data found.");                                          // updating status
+        }
     }
 
+    /**
+     * handles action to display players with same jersey
+     * @param event triggered when "Same Jersey Quarterback" is clicked
+     */
     @FXML
     void handleSameJerseyQuarterbacks(ActionEvent event) {
+        StringBuilder sb = new StringBuilder();                                                 // initializing string builder for output
+        sb.append("Quarterbacks with same Jersey: \n");                                         // displaying initial message
+        sb.append("-----------------------------------\n");
 
+        HashMap<Integer, List<String>> jerseyMap = new HashMap<>();                             // creating a map to store all the jerseys
+        HashMap<String, HashMap<String,Statistics>> teams = data.getAllTeams();                 // storing all the teams
+
+        for (String team : teams.keySet()) {                                                    // iterating through the teams
+            HashMap<String,Statistics> players = teams.get(team);                               // storing all the players
+
+            for (String player : players.keySet()) {                                            // iterating through the players
+                Statistics stats = players.get(player);                                         // stored player's statistics
+
+                if (stats != null) {                                                            // adding jerseys into the map
+                    int jerseyNumber = stats.getJerseyNumber();
+                    String playerName = player + " from " + team;
+                    jerseyMap.putIfAbsent(jerseyNumber, new ArrayList<>());
+                    jerseyMap.get(jerseyNumber).add(playerName);
+                }
+            }
+        }
+
+        boolean sameJersey = false;                                                             // initializing variable for when same jersey is found
+        for (int jersey : jerseyMap.keySet()) {                                                 // iterating through the maps
+            List<String> jerseyPlayers = jerseyMap.get(jersey);                                 // storing players into map
+            if (jerseyPlayers.size() >= 2) {                                                    // checking if duplicated exist
+                sameJersey = true;                                                              // updating duplicate variable
+                sb.append("Jersey number ").append(jersey).append(":\n");                       // storing duplicate values into output
+                for (String jerseyPlayer : jerseyPlayers) {                                     // iterating through duplicate values
+                    sb.append(jerseyPlayer).append("\n");                                       // storing player name for output
+                }
+                sb.append("\n");
+            }
+        }
+
+        if (sameJersey) {                                                                       // displaying output
+            mainDisplayArea.setText(sb.toString());
+            statusLabel.setText("Successfully displayed same Jerseys.");
+        }
+        else {                                                                                  // display message for no duplicates
+            mainDisplayArea.setText("There are no players with the same Jersey.");
+            statusLabel.setText("No duplicate jerseys found.");
+        }
     }
 
     /**
@@ -553,10 +634,87 @@ public class MainController {
         }
     }
 
-
+    /**
+     * handles action to view team roster
+     * prompts user to enter team name
+     * @param event triggered when "View Quarterback Roster" is clicked
+     */
     @FXML
     void handleViewRoster(ActionEvent event) {
+        TextInputDialog teamDialog = new TextInputDialog();                             // creates new text input window
+        teamDialog.setHeaderText("Enter Team Name:");                                   // prompts to enter team name in the new window
+        Optional<String> result = teamDialog.showAndWait();
 
+        if (result.isPresent() && !result.get().trim().isEmpty()) {
+            String teamName = result.get().trim();                                      // storing the team name from the input
+
+            if (!data.checkTeamExists(teamName)) {                                      // display message for invalid input
+                mainDisplayArea.setText("Team does not exist. Please add the team first.\n");
+                statusLabel.setText("No team found \n");
+                return;
+            }
+
+            HashMap<String,Statistics> players = data.getPlayers().get(teamName);       // storing players from the team
+            if (players == null || players.isEmpty()) {                                 // display message for no players in the team
+                mainDisplayArea.setText("No players found for team\n");
+                statusLabel.setText("Empty roster\n");
+                return;
+            }
+
+            StringBuilder sb = new StringBuilder();                                     // creating a string builder for output
+            sb.append("Roster for " + teamName + ":\n");                                // displaying header message
+
+            for (String player : players.keySet()) {                                    // iterating through the players
+                sb.append(player).append("\n");                                         // adding players in output
+            }
+
+            mainDisplayArea.setText(sb.toString());                                     // displaying output message
+            statusLabel.setText("Roster displayed.");                                   // setting status
+        }
+        else {                                                                          // error message
+            alertPopUpMessage("Error","Please enter team name");
+            statusLabel.setText("Roster input cancelled.");
+        }
+    }
+
+    /**
+     * handles action to view most sacked quarterback
+     * @param event triggered when "Most Sacked Quarterback" is clicked
+     */
+    @FXML
+    void handleMostSackedQB(ActionEvent event) {
+        StringBuilder sb = new StringBuilder();                                                 // initializing string builder for output
+        sb.append("Quarterbacks who have been sacked the most: \n");                            // displaying initial message
+        sb.append("----------------------------------------------\n");
+        String mostSackedQB = null;                                                             // initializing variables
+        String teamName = null;
+        int maxSacks = -1;
+        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();                  // storing all the teams
+
+        for (String team : teams.keySet()) {                                                    // iterating through the teams
+            HashMap<String,Statistics> players = teams.get(team);                               // storing all the players
+            for (String player : players.keySet()) {                                            // iterating through the players
+                Statistics stats = players.get(player);                                         // storing player statistics
+                if (stats != null){
+                    int sacks = stats.getTimesSacked();                                         // storing the sacks statistic
+                    if (sacks > maxSacks) {                                                     // replacing for the max number of sacks
+                        maxSacks = sacks;
+                        teamName = team;
+                        mostSackedQB = player;
+                    }
+                }
+            }
+        }
+
+        if (mostSackedQB != null) {                                                             // displaying most sacked quarterbacks message
+            sb.append("Most Sacked QB: " + mostSackedQB + " from " + teamName + " : " + maxSacks + "\n");
+            mainDisplayArea.setText(sb.toString());
+            statusLabel.setText("Most Sacked QB displayed.");                                   // updating status
+        }
+        else {                                                                                  // displaying message for no data
+            mainDisplayArea.setText("No data available for sacks.");                            // setting status
+            statusLabel.setText("No data available.");
+        }
     }
 
     /**

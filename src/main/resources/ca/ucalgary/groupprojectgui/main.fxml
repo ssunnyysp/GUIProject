@@ -63,6 +63,7 @@
          <Button mnemonicParsing="false" onAction="#handleSuperbowlQuarterback" text="Superbowl Quarterbacks" />
          <Button mnemonicParsing="false" onAction="#handleSameJerseyQuarterbacks" text="Same Jersey Quarterbacks" />
          <Button mnemonicParsing="false" onAction="#handleQuarterbackInterceptions" text="Most Quarterback Interceptions" />
+         <Button fx:id="mostSackedButton" mnemonicParsing="false" onAction="#handleMostSackedQB" text="Most Sacked Quarterback" />
         </VBox>
     </right>
 

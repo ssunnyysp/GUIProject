@@ -34,6 +34,7 @@ public class Menu {
         options.add("View Quarterbacks who have won a Superbowl");
         options.add("View Quarterbacks with the same Jersey Number");
         options.add("View Quarterback with Most Interceptions Thrown");
+        options.add("View Quarterback who has been sacked the most");
         options.add("Load");
         options.add("Save");
     }
@@ -107,6 +108,7 @@ public class Menu {
             case 11 -> MenuMostInterceptions();
             case 12 -> Load();
             case 13 -> Save();
+            case 14 -> MenuMostSacked();
             default -> System.out.printf("Invalid %d option%n\n", option);
         }
     }
@@ -464,6 +466,39 @@ public class Menu {
             System.out.println("Player " + playerName + " of team " + teamName + " statistics added.");
         } else { //Handles all cases where player already has statistics
             System.out.println("Failed to add player " + playerName + " statistics to team.");
+        }
+    }
+
+    /**
+     * returns the player with the most sacks
+     */
+    public void MenuMostSacked(){
+        String mostSackedQB = null;                                                 // initializing variables
+        int maxSacks = -1;
+        String teamName = null;
+        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();      // storing all teams
+
+        for (String team : teams.keySet()) {                                        // iterating through the teams
+            HashMap<String,Statistics> players = teams.get(team);                   // storing the players from the team
+            for (String player : players.keySet()){                                 // iterating through the players
+                Statistics stats = players.get(player);                             // storing the statistics of every player
+                if (stats != null){
+                    int sacks = stats.getTimesSacked();                             // pulling the stats for sacks
+                    if (sacks > maxSacks){                                          // replacing for the max number of sacks
+                        maxSacks = sacks;
+                        teamName = team;
+                        mostSackedQB = player;
+                    }
+                }
+            }
+        }
+
+        if (mostSackedQB != null){                                                  // display result
+            System.out.println("Quarterback who has been sacked the most: ");
+            System.out.println(mostSackedQB + " from " + teamName + " : " + maxSacks + " sacks");
+        }
+        else {                                                                      // display message for no data
+            System.out.println("No data available for sacks.");
         }
     }
 
