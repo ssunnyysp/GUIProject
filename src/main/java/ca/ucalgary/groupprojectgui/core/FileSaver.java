@@ -18,6 +18,9 @@ public class FileSaver {
     public static boolean save(String fileName, Data data) {
         try (FileWriter writer = new FileWriter(fileName)) { // Open file for writing
 
+            //Adding header
+            writer.write("Team,Player,DateOfBirth,College,JerseyNumber,GamesPlayed,SeasonsPlayed,TeamsPlayedFor,PassingYards,PassingTouchdowns,CompletedPasses,InterceptionsThrown,TimesSacked,YardsPerAttempt,LongestPass,LatestSeasonWins,CareerWins,PlayoffAppearances,SuperBowlsWon,Injured\n");
+
             // Get all teams and their players' statistics
             HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
 
