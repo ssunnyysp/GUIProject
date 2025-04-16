@@ -1,11 +1,30 @@
 package ca.ucalgary.groupprojectgui;
 
+import ca.ucalgary.groupprojectgui.core.Data;
+import ca.ucalgary.groupprojectgui.core.FileLoader;
+import ca.ucalgary.groupprojectgui.core.FileSaver;
+import ca.ucalgary.groupprojectgui.core.Statistics;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.TextInputDialog;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.util.Optional;
+
+/**
+ * Authors: Dakshveer Singh TUT8, Sunny Singh TUT3, Jasnam Singh TUT3
+ * Date: April 14, 2025
+ */
 
 public class MainController {
+    private final FileChooser fileChooser = new FileChooser();
+    private final Data data = new Data();
+
 
     @FXML
     private TextArea mainDisplayArea;
@@ -15,27 +34,169 @@ public class MainController {
 
     @FXML
     void handleAbout(ActionEvent event) {
-
+        Alert alert = new Alert(Alert.AlertType.INFORMATION); //Creates a new alert and sets it to Information type
+        alert.setTitle("About"); //Sets the title of the popup window
+        alert.setHeaderText("Message"); //Sets the header of the popup window
+        //Adds the main content to the popup window
+        alert.setContentText("""
+                Author: Dakshveer Singh (TUT 8), Sunny Singh (TUT 3), & Jasnam Singh (TUT 3)
+                
+                Date: April 14, 2025
+                Class: CPSC 233
+                
+                This GUI is a NFL Quarterback tracker able to save and load files along with taking inputs from user.""");
+        alert.showAndWait(); //Shows the alert and waits for user to close it
     }
 
     @FXML
     void handleAddPlayer(ActionEvent event) {
+        TextInputDialog teamDialog = new TextInputDialog();
+        teamDialog.setHeaderText("Enter Players Team Name: ");
+        String teamName = teamDialog.showAndWait().get();
+
+        if (!teamName.isEmpty()) {
+            String team = teamName.trim();
+            if (!data.checkTeamExists(team)) {
+                mainDisplayArea.setText("Team does not exist. Please Enter Team Name First.");
+                return;
+            }
+
+            TextInputDialog playerDialog = new TextInputDialog();
+            playerDialog.setHeaderText("Enter Player Name: ");
+            String playerName = playerDialog.showAndWait().get();
+
+            if (!playerName.isEmpty()) {
+                String player = playerName.trim();
+                boolean added = data.storePlayer(team, player);
+
+                if (added) {
+                    mainDisplayArea.setText("Player added: " + player + " to " + team + "\n");
+                } else {
+                    mainDisplayArea.setText("Player already exists in this team.\n");
+                }
+                statusLabel.setText("Player processed.");
+            }
+        } else {
+            alertPopUpMessage("Error", "Player could not be added");
+            statusLabel.setText("Player could not be added.");
+        }
 
     }
 
     @FXML
     void handleAddStatistics(ActionEvent event) {
+        TextInputDialog teamDialog = new TextInputDialog();
+        teamDialog.setHeaderText("Enter Team Name:");
+        String teamName = teamDialog.showAndWait().get();
 
+        if (!teamName.isEmpty()) {
+            String team = teamName.trim();
+
+            if (!data.checkTeamExists(team)) {
+                mainDisplayArea.setText("Team does not exist. Please enter Team Name First.");
+                return;
+            }
+
+            TextInputDialog playerDialog = new TextInputDialog();
+            playerDialog.setHeaderText("Enter Player Name:");
+            String playerName = playerDialog.showAndWait().get();
+
+            if (!playerName.isEmpty()) {
+                String player = playerName.trim();
+                boolean added = data.storePlayer(team, player);
+
+                if (added) {
+                    mainDisplayArea.setText("Player does not exist in this team.");
+                    return;
+                }
+
+                try {
+                    String dateOfBirth = getInput("Enter Date of Birth:");
+                    int jerseyNumber = Integer.parseInt(getInput("Player's Jersey Number (Latest Season):"));
+                    String collegePlayedFor = getInput("College Played For:");
+                    int gamesPlayed = Integer.parseInt(getInput("Enter Number of Games Played (Career):"));
+                    int seasonsPlayed = Integer.parseInt(getInput("Enter Number of Season Played (Career):"));
+                    int teamsPlayedFor = Integer.parseInt(getInput("Enter Number of Teams Played for (Career):"));
+                    int passingYards = Integer.parseInt(getInput("Enter Passing Yards (Latest Season):"));
+                    int passingTouchdowns = Integer.parseInt(getInput("Enter Passing Touchdowns (Latest Season):"));
+                    int completedPasses = Integer.parseInt(getInput("Enter Number of Completed Passes (Latest Season):"));
+                    int interceptionsThrown = Integer.parseInt(getInput("Enter Number of Interceptions Thrown (Latest Season):"));
+                    int timesSacked = Integer.parseInt(getInput("Enter Number of Times Sacked (Latest Season):"));
+                    double averageYardsPerAttempt = Double.parseDouble(getInput("Enter Average Yards per Attempt (Latest Season):"));
+                    int longestCompletedPass = Integer.parseInt(getInput("Enter Longest Completed Pass (Latest Season):"));
+                    int latestSeasonWins = Integer.parseInt(getInput("Enter Wins (Latest Season):"));
+                    int careerWins = Integer.parseInt(getInput("Enter Wins (Career):"));
+                    int playoffAppearances = Integer.parseInt(getInput("Enter Number of Playoff Appearances (Career):"));
+                    int superBowlsWon = Integer.parseInt(getInput("Enter Number of SuperBowls won (Career):"));
+                    String isInjured = getInput("Is the player injured? (Yes or No):");
+
+                    Statistics stats = new Statistics(dateOfBirth, collegePlayedFor, jerseyNumber, gamesPlayed, seasonsPlayed,
+                            teamsPlayedFor, passingYards, passingTouchdowns, completedPasses, interceptionsThrown, timesSacked,
+                            averageYardsPerAttempt, longestCompletedPass, latestSeasonWins, careerWins,
+                            playoffAppearances, superBowlsWon, isInjured);
+
+                    boolean updated = data.addPlayerStatistics(team, player, stats);
+
+                    if (updated) {
+                        mainDisplayArea.setText("Statistics added for player " + player + " in team" + team);
+                    } else {
+                        mainDisplayArea.setText("Failed to add statistics.");
+                    }
+
+                } catch (NumberFormatException e) {
+                    mainDisplayArea.setText("Invalid number format. Please enter valid numerical values.");
+                    statusLabel.setText("Invalid numerical value.");
+                    alertPopUpMessage("Error", "Invalid number format. Please enter valid numerical values.");
+                }
+            }
+        }
+        statusLabel.setText("Add statistics completed.");
+    }
+
+    private String getInput(String prompt) {
+        while (true) {
+            TextInputDialog inputDialog = new TextInputDialog();
+            inputDialog.setHeaderText(prompt);
+            String result = inputDialog.showAndWait().get();
+
+            if (!result.isEmpty()) {
+                String trimmed = result.trim();
+                if (!trimmed.isEmpty()) {
+                    return trimmed;
+                } else {
+                    alertPopUpMessage("Invalid Input", "Input cannot be empty. Please try again.");
+                }
+            } else {
+                alertPopUpMessage("Cancelled", "Input invalid. Please try again.");
+            }
+        }
     }
 
     @FXML
     void handleAddTeam(ActionEvent event) {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setHeaderText("Enter Team Name: ");
+        String teamName = dialog.showAndWait().get();
 
+        if (!teamName.isEmpty()) {
+            String name = teamName.trim();
+            boolean added = data.storeTeamName(name);
+            if (added) {
+                mainDisplayArea.setText("Team added: " + name + "\n");
+            } else {
+                mainDisplayArea.setText("Team already exists.\n");
+            }
+            statusLabel.setText("Team processed.");
+        } else {
+            alertPopUpMessage("Error", "Team could not be added");
+            statusLabel.setText("Team could not be added.");
+        }
     }
+
 
     @FXML
     void handleClose(ActionEvent event) {
-
+        System.exit(0);
     }
 
     @FXML
@@ -45,6 +206,18 @@ public class MainController {
 
     @FXML
     void handleLoadData(ActionEvent event) {
+        fileChooser.setTitle("Load File");
+        File file = fileChooser.showOpenDialog(new Stage());
+        if (file != null ) {
+            Data loaded = FileLoader.load(file.getAbsolutePath());
+            if (loaded != null) {
+                mainDisplayArea.setText("Data loaded from: " + file.getName());
+                statusLabel.setText("Data loaded successfully");
+            } else {
+                mainDisplayArea.setText("Failed to load data");
+                statusLabel.setText("Load failed");
+            }
+        }
 
     }
 
@@ -61,8 +234,21 @@ public class MainController {
 
     @FXML
     void handleSaveData(ActionEvent event) {
-
+        File file = fileChooser.showSaveDialog(new Stage());
+        if (file != null) {
+            boolean success = FileSaver.save(file.getAbsolutePath(), data);
+            if (success) {
+                mainDisplayArea.setText("Data saved successfully to: " + file.getName());
+            } else {
+                mainDisplayArea.setText("Failed to save data");
+            }
+            statusLabel.setText("Save attempted");
+        } else {
+            mainDisplayArea.setText("File saving cancelled");
+            statusLabel.setText("No file selected");
+        }
     }
+
 
     @FXML
     void handleSomeCollege(ActionEvent event) {
@@ -86,12 +272,82 @@ public class MainController {
 
     @FXML
     void handleViewPlayerStats(ActionEvent event) {
+        TextInputDialog teamDialog = new TextInputDialog();
+        teamDialog.setHeaderText("Enter Team Name:");
+        String teamName = teamDialog.showAndWait().get();
 
+        if (!teamName.isEmpty()) {
+            String team = teamName.trim();
+
+            if (!data.checkTeamExists(team)) {
+                mainDisplayArea.setText("Team does not exist. Please enter Team Name First.");
+                return;
+            }
+
+            TextInputDialog playerDialog = new TextInputDialog();
+            playerDialog.setHeaderText("Enter Player Name: ");
+            String playerName = playerDialog.showAndWait().get();
+
+            if (!playerName.isEmpty()) {
+                String player = playerName.trim();
+                boolean added = data.storePlayer(team, player);
+
+                if (!added) {
+                    Statistics stats = data.getPlayerStatistics(team, player);
+                    if (stats == null) {
+                        mainDisplayArea.setText("No statistics found for player: " + player + "");
+                        statusLabel.setText("No statistics available.");
+                    } else {
+                        mainDisplayArea.setText("Statistics for " + player + "\n"
+                                        + "Date of Birth: " + stats.getDateOfBirth() + "\n"
+                                         + "College: " + stats.getCollege() + "\n"
+                                        + "Jersey Number: " + stats.getJerseyNumber() + "\n"
+                                        + "Games Played: " + stats.getGamesPlayed() + "\n"
+                                        + "Seasons Played: " + stats.getSeasonsPlayed() + "\n"
+                                        + "Teams Played For: " + stats.getTeamsPlayedFor() + "\n"
+                                        + "Passing Yards: " + stats.getPassingYards() + "\n"
+                                        + "Passing Touchdowns: " + stats.getPassingTouchdowns() + "\n"
+                                        + "Completed Passes: " + stats.getCompletedPasses() + "\n"
+                                        + "Interceptions Thrown: " + stats.getInterceptionsThrown() + "\n"
+                                        + "Times Sacked: " + stats.getTimesSacked() + "\n"
+                                        + "Average Yards Per Attempt: " + stats.getAverageYardsPerAttempt() + "\n"
+                                        + "Longest Completed Pass: " + stats.getLongestCompletedPass() + "\n"
+                                        + "Wins (Latest Season): " + stats.getLatestSeasonWins() + "\n"
+                                        + "Career Wins: " + stats.getCareerWins() + "\n"
+                                        + "Playoff Appearances: " + stats.getPlayoffAppearances() + "\n"
+                                        + "Super Bowls Won: " + stats.getSuperBowlsWon() + "\n"
+                                        + "Is Injured: " + stats.isInjured());
+                        statusLabel.setText("Player statistics displayed.");
+                    }
+                } else {
+                    mainDisplayArea.setText("Player does not exists in this team. Please enter Player Name First.");
+                    return;
+                }
+                statusLabel.setText("Player processed.");
+            }
+        } else {
+            alertPopUpMessage("Error", "Statistics could not be viewed. Please try again.");
+            statusLabel.setText("Statistics could not be viewed.");
+        }
     }
+
 
     @FXML
     void handleViewRoster(ActionEvent event) {
 
+    }
+
+    /**
+     * Displays an error message though a popup window (Since alerts are used throughout the code)
+     * @param header The header text (Unique to each alert)
+     * @param message The content message (Unique to each alert)
+     */
+    private void alertPopUpMessage(String header, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR); //Creates a new alert and sets it to Error type
+        alert.setTitle("An Error Has Occurred"); //Sets the title of the popup window
+        alert.setHeaderText(header); //Sets the header of the popup window from parameter
+        alert.setContentText(message); //Adds the main content to the popup window from parameter
+        alert.showAndWait(); //Shows the alert and waits for user to close it
     }
 
 }
