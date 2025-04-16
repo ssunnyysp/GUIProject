@@ -337,16 +337,18 @@ public class MainController {
             playerDialog.setHeaderText("Enter Player Name: "); //Sets title
             String playerName = playerDialog.showAndWait().get(); //Gets input from user
 
-            if (!playerName.isEmpty()) { //Checks if user
-                String player = playerName.trim();
-                boolean added = data.storePlayer(team, player);
+            if (!playerName.isEmpty()) { //Checks if input is not empty
+                String player = playerName.trim(); //Trims input
+                boolean added = data.checkPlayerExists(team, player); //Checks if player exists already
 
-                if (!added) {
-                    Statistics stats = data.getPlayerStatistics(team, player);
-                    if (stats == null) {
-                        mainDisplayArea.setText("No statistics found for player: " + player + "");
-                        statusLabel.setText("No statistics available.");
-                    } else {
+                if (added) { //Runs if player exists
+                    Statistics stats = data.getPlayerStatistics(team, player); //Gets statistics for inputted team and player
+                    if (stats.getDateOfBirth() == null) { //Checks if stats are empty
+                        mainDisplayArea.setText("No statistics found for player: " + player + ""); //Updates main display
+                        statusLabel.setText("No statistics available."); //Updates status
+                    } else { //Runs if stats are not empty
+
+                        //The following outputs the players statistics
                         mainDisplayArea.setText("Statistics for " + player + "\n"
                                         + "Date of Birth: " + stats.getDateOfBirth() + "\n"
                                          + "College: " + stats.getCollege() + "\n"
@@ -366,17 +368,17 @@ public class MainController {
                                         + "Playoff Appearances: " + stats.getPlayoffAppearances() + "\n"
                                         + "Super Bowls Won: " + stats.getSuperBowlsWon() + "\n"
                                         + "Is Injured: " + stats.isInjured());
-                        statusLabel.setText("Player statistics displayed.");
+                        statusLabel.setText("Player statistics displayed."); //Updates status
                     }
-                } else {
-                    mainDisplayArea.setText("Player does not exists in this team. Please enter Player Name First.");
+                } else { //Handles any errors
+                    mainDisplayArea.setText("Player does not exists in this team. Please enter Player Name First."); //Updates main display
                     return;
                 }
-                statusLabel.setText("Player processed.");
+                statusLabel.setText("Player processed."); //Updates status
             }
-        } else {
-            alertPopUpMessage("Error", "Statistics could not be viewed. Please try again.");
-            statusLabel.setText("Statistics could not be viewed.");
+        } else { //Handles any errrors
+            alertPopUpMessage("Error", "Statistics could not be viewed. Please try again."); //Error pop-up
+            statusLabel.setText("Statistics could not be viewed."); //Updates status
         }
     }
 
