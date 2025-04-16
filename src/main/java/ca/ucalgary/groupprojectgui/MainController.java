@@ -14,27 +14,33 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Optional;
+
 
 /**
+ * This MainController is responsible for controlling the NFL tracker GUI application
+ * Handles all inputs from GUI, including loading and saving files, along with adding teams, players and statistics
+ *
  * Authors: Dakshveer Singh TUT8, Sunny Singh TUT3, Jasnam Singh TUT3
  * Date: April 14, 2025
  */
 
 public class MainController {
-    private final FileChooser fileChooser = new FileChooser();
-    private final Data data = new Data();
+
+    private final FileChooser fileChooser = new FileChooser(); //Initializes FileChooser for later file loading and saving
+    private final Data data = new Data(); //Initializes a data object that stores teams, players, and statistics
 
 
     @FXML
-    private TextArea mainDisplayArea;
+    private TextArea mainDisplayArea; //Main area where information is displayed
 
     @FXML
-    private Label statusLabel;
+    private Label statusLabel; //Status label that updates as user interaction with GUI
 
+    /**
+     * Handles action for About under Help
+     * Displays information about the following program
+     * @param event Triggered when About is clicked under Help
+     */
     @FXML
     void handleAbout(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION); //Creates a new alert and sets it to Information type
@@ -51,69 +57,81 @@ public class MainController {
         alert.showAndWait(); //Shows the alert and waits for user to close it
     }
 
+    /**
+     * Handles action to add player to a existing team
+     * Prompts user for team and player name, adding player to team if valid
+     * @param event Triggered when Add Player is clicked
+     */
     @FXML
     void handleAddPlayer(ActionEvent event) {
-        TextInputDialog teamDialog = new TextInputDialog();
-        teamDialog.setHeaderText("Enter Players Team Name: ");
-        String teamName = teamDialog.showAndWait().get();
+        TextInputDialog teamDialog = new TextInputDialog(); //Pop-ups a menu for user to input team name
+        teamDialog.setHeaderText("Enter Players Team Name: "); //Sets title
+        String teamName = teamDialog.showAndWait().get(); //Gets input for user
 
-        if (!teamName.isEmpty()) {
+        if (!teamName.isEmpty()) { //Checks if input is not empty
             String team = teamName.trim();
-            if (!data.checkTeamExists(team)) {
+            if (!data.checkTeamExists(team)) { //Checks if team name exists already, prompting user to add team first if not
                 mainDisplayArea.setText("Team does not exist. Please Enter Team Name First.");
                 return;
             }
 
-            TextInputDialog playerDialog = new TextInputDialog();
-            playerDialog.setHeaderText("Enter Player Name: ");
-            String playerName = playerDialog.showAndWait().get();
+            TextInputDialog playerDialog = new TextInputDialog(); //Pop-ups a menu for user to input player name
+            playerDialog.setHeaderText("Enter Player Name: "); //Sets title
+            String playerName = playerDialog.showAndWait().get(); //Gets input for user
 
-            if (!playerName.isEmpty()) {
+            if (!playerName.isEmpty()) { //Checks if input is not empty
                 String player = playerName.trim();
-                boolean added = data.storePlayer(team, player);
+                boolean added = data.storePlayer(team, player); //Attempts to store player and team to Data class
 
-                if (added) {
+                if (added) { //If attempt was successful, outputs a message that player was added
                     mainDisplayArea.setText("Player added: " + player + " to " + team + "\n");
-                } else {
+                } else { //If attempt is unsuccessful, outputs a message that player failed to be added
                     mainDisplayArea.setText("Player already exists in this team.\n");
                 }
-                statusLabel.setText("Player processed.");
+                statusLabel.setText("Player processed."); //Updates status
             }
-        } else {
+        } else { //Accounts for any error in inputs
             alertPopUpMessage("Error", "Player could not be added");
-            statusLabel.setText("Player could not be added.");
+            statusLabel.setText("Player could not be added."); //Updates status
         }
 
     }
 
+    /**
+     * Handles action to add statistics specific to a team and player
+     * Prompts user for team and player name along with inputs for statistics
+     * @param event Triggered when Add Statistics is clicked
+     */
     @FXML
     void handleAddStatistics(ActionEvent event) {
-        TextInputDialog teamDialog = new TextInputDialog();
-        teamDialog.setHeaderText("Enter Team Name:");
-        String teamName = teamDialog.showAndWait().get();
+        TextInputDialog teamDialog = new TextInputDialog(); //Pop-ups a menu for user to input team name
+        teamDialog.setHeaderText("Enter Team Name:"); //Sets title
+        String teamName = teamDialog.showAndWait().get(); //Gets input from user
 
-        if (!teamName.isEmpty()) {
+        if (!teamName.isEmpty()) { //Checks if input is not empty
             String team = teamName.trim();
-
-            if (!data.checkTeamExists(team)) {
+            if (!data.checkTeamExists(team)) { //Checks if team name exists already, prompting user to add team first if not
                 mainDisplayArea.setText("Team does not exist. Please enter Team Name First.");
                 return;
             }
 
-            TextInputDialog playerDialog = new TextInputDialog();
-            playerDialog.setHeaderText("Enter Player Name:");
-            String playerName = playerDialog.showAndWait().get();
+            TextInputDialog playerDialog = new TextInputDialog(); //Pop-ups a menu for user to input player name
+            playerDialog.setHeaderText("Enter Player Name:"); //Sets title
+            String playerName = playerDialog.showAndWait().get(); //Gets input for user
 
-            if (!playerName.isEmpty()) {
+            if (!playerName.isEmpty()) { //Checks if input is not empty
                 String player = playerName.trim();
-                boolean added = data.storePlayer(team, player);
+                boolean added = data.checkPlayerExists(team, player); //Checks if player exists
 
-                if (added) {
-                    mainDisplayArea.setText("Player does not exist in this team.");
+                if (!added) { //If player does not exist, outputs a message to add player first
+                    mainDisplayArea.setText("Player does not exist in this team. Please enter Player Name First.");
                     return;
                 }
 
+                //Prompts user to input the statistics of a player
                 try {
+
+                    //The following code as stores the users input into variable
                     String dateOfBirth = getInput("Enter Date of Birth:");
                     int jerseyNumber = Integer.parseInt(getInput("Player's Jersey Number (Latest Season):"));
                     String collegePlayedFor = getInput("College Played For:");
@@ -133,66 +151,79 @@ public class MainController {
                     int superBowlsWon = Integer.parseInt(getInput("Enter Number of SuperBowls won (Career):"));
                     String isInjured = getInput("Is the player injured? (Yes or No):");
 
+                    //Creates a new statistics object with the players statistics
                     Statistics stats = new Statistics(dateOfBirth, collegePlayedFor, jerseyNumber, gamesPlayed, seasonsPlayed,
                             teamsPlayedFor, passingYards, passingTouchdowns, completedPasses, interceptionsThrown, timesSacked,
                             averageYardsPerAttempt, longestCompletedPass, latestSeasonWins, careerWins,
                             playoffAppearances, superBowlsWon, isInjured);
 
+                    //Adds players statistics
                     boolean updated = data.addPlayerStatistics(team, player, stats);
 
-                    if (updated) {
+                    if (updated) { //Checks if statistics were added successfully
                         mainDisplayArea.setText("Statistics added for player " + player + " in team" + team);
-                    } else {
+                    } else { //Handles any errors
                         mainDisplayArea.setText("Failed to add statistics.");
                     }
 
-                } catch (NumberFormatException e) {
-                    mainDisplayArea.setText("Invalid number format. Please enter valid numerical values.");
-                    statusLabel.setText("Invalid numerical value.");
-                    alertPopUpMessage("Error", "Invalid number format. Please enter valid numerical values.");
+                } catch (NumberFormatException e) { //Handles any errors
+                    mainDisplayArea.setText("Invalid number format. Please enter valid numerical values."); //Updates main display
+                    statusLabel.setText("Invalid numerical value."); //Updates status
+                    alertPopUpMessage("Error", "Invalid number format. Please enter valid numerical values."); //Pop-ups a error window
                 }
             }
         }
-        statusLabel.setText("Add statistics completed.");
+        statusLabel.setText("Add statistics completed."); //Updates status
     }
 
+    /**
+     * Helper method used to add player statistics
+     * Displays a pop-up window, prompting user to input the corresponding statistics
+     * @param prompt A prompt that updates the pop-up windows header
+     * @return Users input
+     */
     private String getInput(String prompt) {
-        while (true) {
-            TextInputDialog inputDialog = new TextInputDialog();
-            inputDialog.setHeaderText(prompt);
-            String result = inputDialog.showAndWait().get();
+        while (true) { //Continues as long as true
+            TextInputDialog inputDialog = new TextInputDialog(); //Pop-ups a menu for user to input statistic
+            inputDialog.setHeaderText(prompt); //Updates pop-up windows to statistic being prompted
+            String result = inputDialog.showAndWait().get(); //Stores users input in a variable
 
-            if (!result.isEmpty()) {
-                String trimmed = result.trim();
-                if (!trimmed.isEmpty()) {
-                    return trimmed;
-                } else {
+            if (!result.isEmpty()) { //Checks if input is not empty
+                String trimmed = result.trim(); //Trims input
+                if (!trimmed.isEmpty()) { //Checks if input is not empty
+                    return trimmed; //Returns the user input
+                } else { //Handles any errors
                     alertPopUpMessage("Invalid Input", "Input cannot be empty. Please try again.");
                 }
-            } else {
+            } else { //Handles any errors
                 alertPopUpMessage("Cancelled", "Input invalid. Please try again.");
             }
         }
     }
 
+    /**
+     * Handles action to add a new team
+     * Prompts user for team name
+     * @param event Triggered when Add Team is clicked
+     */
     @FXML
     void handleAddTeam(ActionEvent event) {
-        TextInputDialog dialog = new TextInputDialog();
-        dialog.setHeaderText("Enter Team Name: ");
-        String teamName = dialog.showAndWait().get();
+        TextInputDialog dialog = new TextInputDialog(); //Pop-ups a menu for user to input team name
+        dialog.setHeaderText("Enter Team Name: "); //Sets title
+        String teamName = dialog.showAndWait().get(); //Gets input from user
 
-        if (!teamName.isEmpty()) {
-            String name = teamName.trim();
-            boolean added = data.storeTeamName(name);
-            if (added) {
+        if (!teamName.isEmpty()) { //Checks if input is not empty
+            String name = teamName.trim(); //Trims input
+            boolean added = data.storeTeamName(name); //Attempts to add team
+            if (added) { //If team is successfully added, updates main display
                 mainDisplayArea.setText("Team added: " + name + "\n");
-            } else {
+            } else { //Accounts for if team already exists
                 mainDisplayArea.setText("Team already exists.\n");
             }
-            statusLabel.setText("Team processed.");
-        } else {
-            alertPopUpMessage("Error", "Team could not be added");
-            statusLabel.setText("Team could not be added.");
+            statusLabel.setText("Team processed."); //Updates status
+        } else { //Handles any errors
+            alertPopUpMessage("Error", "Team could not be added"); //Pop-up error message
+            statusLabel.setText("Team could not be added."); //Updates status
         }
     }
 
@@ -207,21 +238,25 @@ public class MainController {
 
     }
 
+    /**
+     * Handles action to load in file
+     * Prompts user to select a .csv file
+     * @param event Triggered when Load is clicked
+     */
     @FXML
     void handleLoadData(ActionEvent event) {
-        fileChooser.setTitle("Load File");
-        File file = fileChooser.showOpenDialog(new Stage());
-        if (file != null ) {
-            Data loaded = FileLoader.load(file.getAbsolutePath());
-            if (loaded != null) {
-                mainDisplayArea.setText("Data loaded from: " + file.getName());
-                statusLabel.setText("Data loaded successfully");
-            } else {
-                mainDisplayArea.setText("Failed to load data");
-                statusLabel.setText("Load failed");
+        fileChooser.setTitle("Load File"); //Sets file chooser title
+        File file = fileChooser.showOpenDialog(new Stage()); //Open file chooser in a new state and stores file into a variable
+        if (file != null ) { //Checks if file was selected
+            Data loaded = FileLoader.load(file.getAbsolutePath()); //Attempts to load file from path
+            if (loaded != null) { //Checks is not empty
+                mainDisplayArea.setText("Data loaded from: " + file.getName()); //Updates main display if load was successful
+                statusLabel.setText("Data loaded successfully"); //Updates status
+            } else { //Handles any errors
+                mainDisplayArea.setText("Failed to load data"); //Updates main display if load was unsuccessful
+                statusLabel.setText("Load failed"); //Updates status
             }
         }
-
     }
 
     @FXML
@@ -234,21 +269,26 @@ public class MainController {
 
     }
 
-
+    /**
+     * Handles action to save data to a file
+     * Prompts user to name file (.csv) and choose its location
+     * @param event Triggered when Save is clicked
+     */
     @FXML
     void handleSaveData(ActionEvent event) {
-        File file = fileChooser.showSaveDialog(new Stage());
-        if (file != null) {
-            boolean success = FileSaver.save(file.getAbsolutePath(), data);
-            if (success) {
-                mainDisplayArea.setText("Data saved successfully to: " + file.getName());
-            } else {
-                mainDisplayArea.setText("Failed to save data");
+        fileChooser.setTitle("Save File"); //Sets file chooser title
+        File file = fileChooser.showSaveDialog(new Stage()); //Open file chooser in a new state to name and save data
+        if (file != null) { //Checks if file was selected to created
+            boolean success = FileSaver.save(file.getAbsolutePath(), data); //Attempts to save file from path
+            if (success) { //Accounts for if save was successful
+                mainDisplayArea.setText("Data saved successfully to: " + file.getName()); //Updates main display if successful
+            } else { //Handles any errors
+                mainDisplayArea.setText("Failed to save data"); //Updates main display if unsuccessful
             }
-            statusLabel.setText("Save attempted");
-        } else {
-            mainDisplayArea.setText("File saving cancelled");
-            statusLabel.setText("No file selected");
+            statusLabel.setText("Save attempted"); //Updates status
+        } else { //Handles any errors
+            mainDisplayArea.setText("File saving cancelled"); //Updates main display if unsuccessful
+            statusLabel.setText("No file selected"); //Updates status
         }
     }
 
@@ -432,34 +472,42 @@ public class MainController {
         statusLabel.setText(foundInjured ? "Displayed injured QBs" : "No injured QBs found");
     }
 
+
+    /**
+     * Handles action to view player statistics
+     * Prompts user for team and player name
+     * @param event Triggered when View Statistics is clicked
+     */
     @FXML
     void handleViewPlayerStats(ActionEvent event) {
-        TextInputDialog teamDialog = new TextInputDialog();
-        teamDialog.setHeaderText("Enter Team Name:");
-        String teamName = teamDialog.showAndWait().get();
+        TextInputDialog teamDialog = new TextInputDialog(); //Pop-ups a menu for user to input team name
+        teamDialog.setHeaderText("Enter Team Name:"); //Sets title
+        String teamName = teamDialog.showAndWait().get(); //Gets input from user
 
-        if (!teamName.isEmpty()) {
-            String team = teamName.trim();
+        if (!teamName.isEmpty()) { //Checks if input is not empty
+            String team = teamName.trim(); //Trims input
 
-            if (!data.checkTeamExists(team)) {
-                mainDisplayArea.setText("Team does not exist. Please enter Team Name First.");
+            if (!data.checkTeamExists(team)) { //Checks if team does not exist
+                mainDisplayArea.setText("Team does not exist. Please enter Team Name First.\n"); //Updates main display if team does not exist
                 return;
             }
 
-            TextInputDialog playerDialog = new TextInputDialog();
-            playerDialog.setHeaderText("Enter Player Name: ");
-            String playerName = playerDialog.showAndWait().get();
+            TextInputDialog playerDialog = new TextInputDialog(); //Pop-ups a menu for user to input player name
+            playerDialog.setHeaderText("Enter Player Name: "); //Sets title
+            String playerName = playerDialog.showAndWait().get(); //Gets input from user
 
-            if (!playerName.isEmpty()) {
-                String player = playerName.trim();
-                boolean added = data.storePlayer(team, player);
+            if (!playerName.isEmpty()) { //Checks if input is not empty
+                String player = playerName.trim(); //Trims input
+                boolean added = data.checkPlayerExists(team, player); //Checks if player exists already
 
-                if (!added) {
-                    Statistics stats = data.getPlayerStatistics(team, player);
-                    if (stats == null) {
-                        mainDisplayArea.setText("No statistics found for player: " + player + "");
-                        statusLabel.setText("No statistics available.");
-                    } else {
+                if (added) { //Runs if player exists
+                    Statistics stats = data.getPlayerStatistics(team, player); //Gets statistics for inputted team and player
+                    if (stats.getDateOfBirth() == null) { //Checks if stats are empty
+                        mainDisplayArea.setText("No statistics found for player: " + player + ""); //Updates main display
+                        statusLabel.setText("No statistics available."); //Updates status
+                    } else { //Runs if stats are not empty
+
+                        //The following outputs the players statistics
                         mainDisplayArea.setText("Statistics for " + player + "\n"
                                         + "Date of Birth: " + stats.getDateOfBirth() + "\n"
                                          + "College: " + stats.getCollege() + "\n"
@@ -479,17 +527,17 @@ public class MainController {
                                         + "Playoff Appearances: " + stats.getPlayoffAppearances() + "\n"
                                         + "Super Bowls Won: " + stats.getSuperBowlsWon() + "\n"
                                         + "Is Injured: " + stats.isInjured());
-                        statusLabel.setText("Player statistics displayed.");
+                        statusLabel.setText("Player statistics displayed."); //Updates status
                     }
-                } else {
-                    mainDisplayArea.setText("Player does not exists in this team. Please enter Player Name First.");
+                } else { //Handles any errors
+                    mainDisplayArea.setText("Player does not exists in this team. Please enter Player Name First."); //Updates main display
                     return;
                 }
-                statusLabel.setText("Player processed.");
+                statusLabel.setText("Player processed."); //Updates status
             }
-        } else {
-            alertPopUpMessage("Error", "Statistics could not be viewed. Please try again.");
-            statusLabel.setText("Statistics could not be viewed.");
+        } else { //Handles any errrors
+            alertPopUpMessage("Error", "Statistics could not be viewed. Please try again."); //Error pop-up
+            statusLabel.setText("Statistics could not be viewed."); //Updates status
         }
     }
 
