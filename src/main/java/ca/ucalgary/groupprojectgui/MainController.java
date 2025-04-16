@@ -400,7 +400,36 @@ public class MainController {
 
     @FXML
     void handleViewInjured(ActionEvent event) {
+        StringBuilder sb = new StringBuilder();
+        //landing/default page for the superbowl winners
+        sb.append("Currently Injured Quarterbacks:\n");
+        //adds a dotted line below the title by default(design choice)
+        sb.append("-----------------------------\n");
 
+        boolean foundInjured = false;
+
+        //get all teams and players from the data
+        HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
+
+        for (String teamName : allTeams.keySet()) {
+            HashMap<String, Statistics> teamPlayers = allTeams.get(teamName);
+            for (String playerName : teamPlayers.keySet()) {
+                Statistics stats = teamPlayers.get(playerName);
+
+                //checks and displays if player is injured
+                if (stats != null && stats.isInjured() != null &&
+                        stats.isInjured().equalsIgnoreCase("yes")) {
+                    sb.append(String.format("- %s (%s)\n", playerName, teamName));
+                    foundInjured = true;
+                }
+            }
+        }
+        //output for no injured QB
+        if (!foundInjured) {
+            sb.append("No injured quarterbacks found in database.");
+        }
+        mainDisplayArea.setText(sb.toString());
+        statusLabel.setText(foundInjured ? "Displayed injured QBs" : "No injured QBs found");
     }
 
     @FXML
