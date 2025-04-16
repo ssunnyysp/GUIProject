@@ -1,6 +1,6 @@
 package ca.ucalgary.groupprojectgui.core;
 
-//DemoProject: Football Stat Tracker
+//DemoProject: NFL Quarterback Tracker
 //Authors: Sunny Singh (TUT 3)
 //         Dakshveer Singh (TUT 8)
 //      `  Jasnam Singh (TUT 3)

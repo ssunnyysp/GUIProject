@@ -59,7 +59,7 @@
             <Button onAction="#handleViewRoster" text="View Quarterback Roster" />
             <Button onAction="#handleViewInjured" text="View Injured Players" />
          <Button mnemonicParsing="false" onAction="#handleTopFiveQuarterbacks" text="Top 5 Quarterbacks" />
-         <Button mnemonicParsing="false" onAction="#handleSomeCollege" text="Quarterbacks Same College " />
+         <Button mnemonicParsing="false" onAction="#handleSameCollege" text="Quarterbacks Same College " />
          <Button mnemonicParsing="false" onAction="#handleSuperbowlQuarterback" text="Superbowl Quarterbacks" />
          <Button mnemonicParsing="false" onAction="#handleSameJerseyQuarterbacks" text="Same Jersey Quarterbacks" />
          <Button mnemonicParsing="false" onAction="#handleQuarterbackInterceptions" text="Most Quarterback Interceptions" />
