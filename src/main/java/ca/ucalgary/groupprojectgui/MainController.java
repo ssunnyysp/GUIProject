@@ -115,16 +115,16 @@ public class MainController {
                 return;
             }
 
-            TextInputDialog playerDialog = new TextInputDialog();
-            playerDialog.setHeaderText("Enter Player Name:");
-            String playerName = playerDialog.showAndWait().get();
+            TextInputDialog playerDialog = new TextInputDialog(); //Pop-ups a menu for user to input player name
+            playerDialog.setHeaderText("Enter Player Name:"); //Sets title
+            String playerName = playerDialog.showAndWait().get(); //Gets input for user
 
-            if (!playerName.isEmpty()) {
+            if (!playerName.isEmpty()) { //Checks if input is not empty
                 String player = playerName.trim();
-                boolean added = data.storePlayer(team, player);
+                boolean added = data.checkPlayerExists(team, player); //Checks if player exists
 
-                if (added) {
-                    mainDisplayArea.setText("Player does not exist in this team.");
+                if (!added) { //If player does not exist, outputs a message to add player first
+                    mainDisplayArea.setText("Player does not exist in this team. Please enter Player Name First.");
                     return;
                 }
 
