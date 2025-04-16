@@ -14,7 +14,9 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -337,7 +339,63 @@ public class MainController {
 
     @FXML
     void handleTopFiveQuarterbacks(ActionEvent event) {
+        //get all quarterbacks with their passing yards
+        HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
+        List<QBPassingYards> allQBs = new ArrayList<>();
 
+        //collect all quarterbacks and their passing yards
+        for (String teamName : allTeams.keySet()) {
+            HashMap<String, Statistics> teamPlayers = allTeams.get(teamName);
+            for (String playerName : teamPlayers.keySet()) {
+                Statistics stats = teamPlayers.get(playerName);
+                if (stats != null) {
+                    allQBs.add(new QBPassingYards(playerName, teamName, stats.getPassingYards()));
+                }
+            }
+        }
+
+        //sort by passing yards by descending order
+        allQBs.sort((qb1, qb2) -> Integer.compare(qb2.passingYards, qb1.passingYards));
+
+        //output
+        StringBuilder sb = new StringBuilder();
+        //landing/default page for the superbowl winners
+        sb.append("Top 5 Quarterbacks by Passing Yards:\n");
+        //adds a dotted line below the title by default(design choice)
+        sb.append("---------------------------------\n");
+
+        //display top 5 or all if less than 5 exist
+        int count = Math.min(5, allQBs.size());
+        //error handling if no QB stat is entered
+        if (count == 0) {
+            sb.append("No quarterback statistics available");
+            statusLabel.setText("No QB stats found");
+        } else {
+            for (int i = 0; i < count; i++) {
+                QBPassingYards qb = allQBs.get(i);
+                sb.append(String.format("%d. %s (%s) - %,d yards\n",
+                        i+1,
+                        qb.playerName,
+                        qb.teamName,
+                        qb.passingYards));
+            }
+            statusLabel.setText("Displayed top 5 QBs by passing yards");
+        }
+
+        mainDisplayArea.setText(sb.toString());
+    }
+
+    //helper class to hold QB info for sorting
+    private static class QBPassingYards {
+        String playerName;
+        String teamName;
+        int passingYards;
+
+        public QBPassingYards(String playerName, String teamName, int passingYards) {
+            this.playerName = playerName;
+            this.teamName = teamName;
+            this.passingYards = passingYards;
+        }
     }
 
     @FXML
