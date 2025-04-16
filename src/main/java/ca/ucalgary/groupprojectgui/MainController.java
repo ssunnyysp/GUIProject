@@ -663,6 +663,42 @@ public class MainController {
         }
     }
 
+    @FXML
+    void handleMostSackedQB(ActionEvent event) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Quarterbacks who have been sacked the most: \n");
+        sb.append("----------------------------------------------\n");
+        String mostSackedQB = null;
+        String teamName = null;
+        int maxSacks = -1;
+        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();
+
+        for (String team : teams.keySet()) {
+            HashMap<String,Statistics> players = teams.get(team);
+            for (String player : players.keySet()) {
+                Statistics stats = players.get(player);
+                if (stats != null){
+                    int sacks = stats.getTimesSacked();
+                    if (sacks > maxSacks) {
+                        maxSacks = sacks;
+                        teamName = team;
+                        mostSackedQB = player;
+                    }
+                }
+            }
+        }
+
+        if (mostSackedQB != null) {
+            sb.append("Most Sacked QB: " + mostSackedQB + " from " + teamName + " : " + maxSacks + "\n");
+            mainDisplayArea.setText(sb.toString());
+            statusLabel.setText("Most Sacked QB displayed.");
+        }
+        else {
+            mainDisplayArea.setText("No data available for sacks.");
+            statusLabel.setText("No data available.");
+        }
+    }
+
     /**
      * Displays an error message though a popup window (Since alerts are used throughout the code)
      * @param header The header text (Unique to each alert)
