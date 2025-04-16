@@ -469,19 +469,22 @@ public class Menu {
         }
     }
 
+    /**
+     * returns the player with the most sacks
+     */
     public void MenuMostSacked(){
-        String mostSackedQB = null;
+        String mostSackedQB = null;                                                 // initializing variables
         int maxSacks = -1;
         String teamName = null;
-        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();
+        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();      // storing all teams
 
-        for (String team : teams.keySet()) {
-            HashMap<String,Statistics> players = teams.get(team);
-            for (String player : players.keySet()){
-                Statistics stats = players.get(player);
+        for (String team : teams.keySet()) {                                        // iterating through the teams
+            HashMap<String,Statistics> players = teams.get(team);                   // storing the players from the team
+            for (String player : players.keySet()){                                 // iterating through the players
+                Statistics stats = players.get(player);                             // storing the statistics of every player
                 if (stats != null){
-                    int sacks = stats.getTimesSacked();
-                    if (sacks > maxSacks){
+                    int sacks = stats.getTimesSacked();                             // pulling the stats for sacks
+                    if (sacks > maxSacks){                                          // replacing for the max number of sacks
                         maxSacks = sacks;
                         teamName = team;
                         mostSackedQB = player;
@@ -490,11 +493,11 @@ public class Menu {
             }
         }
 
-        if (mostSackedQB != null){
+        if (mostSackedQB != null){                                                  // display result
             System.out.println("Quarterback who has been sacked the most: ");
             System.out.println(mostSackedQB + " from " + teamName + " : " + maxSacks + " sacks");
         }
-        else {
+        else {                                                                      // display message for no data
             System.out.println("No data available for sacks.");
         }
     }
