@@ -626,40 +626,44 @@ public class MainController {
         }
     }
 
-
+    /**
+     * handles action to view team roster
+     * prompts user to enter team name
+     * @param event triggered when "View Quarterback Roster" is clicked
+     */
     @FXML
     void handleViewRoster(ActionEvent event) {
-        TextInputDialog teamDialog = new TextInputDialog();
-        teamDialog.setHeaderText("Enter Team Name:");
+        TextInputDialog teamDialog = new TextInputDialog();                             // creates new text input window
+        teamDialog.setHeaderText("Enter Team Name:");                                   // prompts to enter team name in the new window
         Optional<String> result = teamDialog.showAndWait();
 
         if (result.isPresent() && !result.get().trim().isEmpty()) {
-            String teamName = result.get().trim();
+            String teamName = result.get().trim();                                      // storing the team name from the input
 
-            if (!data.checkTeamExists(teamName)) {
+            if (!data.checkTeamExists(teamName)) {                                      // display message for invalid input
                 mainDisplayArea.setText("Team does not exist. Please add the team first.\n");
                 statusLabel.setText("No team found \n");
                 return;
             }
 
-            HashMap<String,Statistics> players = data.getPlayers().get(teamName);
-            if (players == null || players.isEmpty()) {
+            HashMap<String,Statistics> players = data.getPlayers().get(teamName);       // storing players from the team
+            if (players == null || players.isEmpty()) {                                 // display message for no players in the team
                 mainDisplayArea.setText("No players found for team\n");
                 statusLabel.setText("Empty roster\n");
                 return;
             }
 
-            StringBuilder sb = new StringBuilder();
-            sb.append("Roster for " + teamName + ":\n");
+            StringBuilder sb = new StringBuilder();                                     // creating a string builder for output
+            sb.append("Roster for " + teamName + ":\n");                                // displaying header message
 
-            for (String player : players.keySet()) {
-                sb.append(player).append("\n");
+            for (String player : players.keySet()) {                                    // iterating through the players
+                sb.append(player).append("\n");                                         // adding players in output
             }
 
-            mainDisplayArea.setText(sb.toString());
-            statusLabel.setText("Roster displayed.");
+            mainDisplayArea.setText(sb.toString());                                     // displaying output message
+            statusLabel.setText("Roster displayed.");                                   // setting status
         }
-        else {
+        else {                                                                          // error message
             alertPopUpMessage("Error","Please enter team name");
             statusLabel.setText("Roster input cancelled.");
         }
@@ -667,7 +671,7 @@ public class MainController {
 
     /**
      * handles action to view most sacked quarterback
-     * @param event triggered when Most Sacked Quarterback is clicked
+     * @param event triggered when "Most Sacked Quarterback" is clicked
      */
     @FXML
     void handleMostSackedQB(ActionEvent event) {
@@ -697,10 +701,10 @@ public class MainController {
         if (mostSackedQB != null) {                                                             // displaying most sacked quarterbacks message
             sb.append("Most Sacked QB: " + mostSackedQB + " from " + teamName + " : " + maxSacks + "\n");
             mainDisplayArea.setText(sb.toString());
-            statusLabel.setText("Most Sacked QB displayed.");
+            statusLabel.setText("Most Sacked QB displayed.");                                   // updating status
         }
         else {                                                                                  // displaying message for no data
-            mainDisplayArea.setText("No data available for sacks.");
+            mainDisplayArea.setText("No data available for sacks.");                            // setting status
             statusLabel.setText("No data available.");
         }
     }
