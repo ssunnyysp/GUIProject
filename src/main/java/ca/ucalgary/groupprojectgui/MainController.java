@@ -288,7 +288,7 @@ public class MainController {
         }
 
         if (maxQB != null) {
-            sb.append("\n"+ maxQB + "from" + teamName +": " + maxIntcpts + "\n");
+            sb.append("\n"+ maxQB + " from " + teamName +": " + maxIntcpts + "\n");
             mainDisplayArea.setText(sb.toString());
             statusLabel.setText("Displayed QB with most interceptions.");
         }
