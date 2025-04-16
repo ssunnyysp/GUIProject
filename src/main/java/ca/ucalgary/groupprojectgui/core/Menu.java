@@ -492,7 +492,7 @@ public class Menu {
 
         if (mostSackedQB != null){
             System.out.println("Quarterback who has been sacked the most: ");
-            System.out.println(mostSackedQB + " from " + teamName " : " + maxSacks + " sacks");
+            System.out.println(mostSackedQB + " from " + teamName + " : " + maxSacks + " sacks");
         }
         else {
             System.out.println("No data available for sacks.");
