@@ -627,7 +627,40 @@ public class MainController {
 
     @FXML
     void handleViewRoster(ActionEvent event) {
+        TextInputDialog teamDialog = new TextInputDialog();
+        teamDialog.setHeaderText("Enter Team Name:");
+        Optional<String> result = teamDialog.showAndWait();
 
+        if (result.isPresent() && !result.get().trim().isEmpty()) {
+            String teamName = result.get().trim();
+
+            if (!data.checkTeamExists(teamName)) {
+                mainDisplayArea.setText("Team does not exist. Please add the team first.\n");
+                statusLabel.setText("No team found \n");
+                return;
+            }
+
+            HashMap<String,Statistics> players = data.getPlayers().get(teamName);
+            if (players == null || players.isEmpty()) {
+                mainDisplayArea.setText("No players found for team\n");
+                statusLabel.setText("Empty roster\n");
+                return;
+            }
+
+            StringBuilder sb = new StringBuilder();
+            sb.append("Roster for " + teamName + ":\n");
+
+            for (String player : players.keySet()) {
+                sb.append(player).append("\n");
+            }
+
+            mainDisplayArea.setText(sb.toString());
+            statusLabel.setText("Roster displayed.");
+        }
+        else {
+            alertPopUpMessage("Error","Please enter team name");
+            statusLabel.setText("Roster input cancelled.");
+        }
     }
 
     /**
