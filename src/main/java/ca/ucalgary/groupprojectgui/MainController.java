@@ -14,6 +14,10 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Optional;
 
 
 /**
@@ -374,7 +378,11 @@ public class MainController {
         }
         //output when no QB with wins is entered into data
         mainDisplayArea.setText(sb.toString());
-        statusLabel.setText(foundWinners ? "Displayed Super Bowl winners" : "No winners found");
+        if (foundWinners) {
+            statusLabel.setText("Displayed Super Bowl winners");
+        } else {
+            statusLabel.setText("No winners found");
+        }
     }
 
     @FXML
@@ -469,7 +477,11 @@ public class MainController {
             sb.append("No injured quarterbacks found in database.");
         }
         mainDisplayArea.setText(sb.toString());
-        statusLabel.setText(foundInjured ? "Displayed injured QBs" : "No injured QBs found");
+        if (foundInjured) {
+            statusLabel.setText("Displayed injured QBs");
+        } else {
+            statusLabel.setText("No injured QBs found");
+        }
     }
 
 
