@@ -1,0 +1,23 @@
+# Information
+Program: NFL Quarterback Tracker  
+Authors: Dakshveer Singh (TUT 8), Sunny Singh (TUT 3), & Jasnam Singh (TUT 3)  
+
+
+# What it does  
+This GUI is a NFL Quarterback tracker able to save and load files along with taking inputs from user.  
+
+# How to run it  
+java --module-path "C:\Program Files\Java\javafx-sdk-24\lib" --add-modules javafx.controls,javafx.fxml -jar GroupProject-GUi.jar  
+  
+Step 1: Navigate to the main folder of the demo titled 'groupprojectgui'
+where you can see all of the overall folders.   
+Step 2: Open the command line by entering 'cmd' 
+in the files explorer window above the folders where it currently shows the directory path.  
+Step 3: Copy and paste the above line of code in one full line into the terminal and press enter.
+
+# How to interact with it  
+On the left side of the GUI are options that you can use to add data about quarterbacks
+including adding new quarterbacks as well as their statistics and team name.  
+On the right side of the GUI, you can view the different types of statistics based on the 
+amount and type of data inputted into the tracker.
+
