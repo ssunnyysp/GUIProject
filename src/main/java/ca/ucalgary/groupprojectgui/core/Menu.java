@@ -1,4 +1,7 @@
 package ca.ucalgary.groupprojectgui.core;
+import ca.ucalgary.groupprojectgui.MainController;
+import javafx.event.ActionEvent;
+
 import java.io.File;
 import java.util.*;
 
@@ -106,9 +109,9 @@ public class Menu {
             case 9 -> MenuViewQuarterbacksWhoHaveWonASuperbowl();
             case 10 -> MenuViewSameJerseyNumber();
             case 11 -> MenuMostInterceptions();
-            case 12 -> Load();
-            case 13 -> Save();
-            case 14 -> MenuMostSacked();
+            case 12 -> MenuMostSacked();
+            case 13 -> Load();
+            case 14 -> Save();
             default -> System.out.printf("Invalid %d option%n\n", option);
         }
     }
@@ -154,36 +157,33 @@ public class Menu {
      * returns all the players that have won the Superbowl and displays the output
      */
     public void MenuViewQuarterbacksWhoHaveWonASuperbowl() {
-        // Ask the user for the team name
-        String teamName = getTeamName();
+        //landing/default page for the superbowl winners
+        System.out.println("Super Bowl Winning Quarterbacks:\n");
 
-        // Check if the team exists in the database
-        HashMap<String, HashMap<String, Statistics>> teamPlayers = data.getPlayers();
-        if (teamPlayers == null) {
-            System.out.println("Team " + teamName + " does not exist.");
-            return;
-        }
+        boolean foundWinners = false;
 
-        if (teamPlayers.isEmpty()) {
-            System.out.println("No players found for team " + teamName);
-            return;
-        }
+        //gets all teams and players from the data
+        HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
 
-        boolean foundWinner = false; // Flag to check if any quarterback has won a Super Bowl
-        System.out.println("Quarterbacks who won Super Bowl: ");
+        for (String teamName : allTeams.keySet()) {
+            HashMap<String, Statistics> teamPlayers = allTeams.get(teamName);
 
-        // Iterate through all players in the team
-        for (String player : teamPlayers.keySet()) {
-            Statistics stats = data.getPlayerStatistics(teamName,player); // Get the player's statistics
-            if (stats != null && stats.getSuperBowlsWon() > 0) { // Check if the player has won a Super Bowl
-                System.out.println(player + " - Super Bowl wins: " + stats.getSuperBowlsWon());
-                foundWinner = true;
+            for (String playerName : teamPlayers.keySet()) {
+                Statistics stats = teamPlayers.get(playerName);
+
+                //checks and displays player name and team if player has won at least one Super Bowl
+                if (stats != null && stats.getSuperBowlsWon() > 0) {
+                    System.out.printf("%s (%s) - %d Super Bowl(s) won\n",
+                            playerName,
+                            teamName,
+                            stats.getSuperBowlsWon());
+                    foundWinners = true;
+                }
             }
         }
-
-        // Display a message if no quarterbacks have won a Super Bowl
-        if (!foundWinner) {
-            System.out.println("No quarterbacks in team " + teamName + " have won a Super Bowl.");
+        //scenerio where no winning QBs entered in data
+        if (!foundWinners) {
+            System.out.println("No Super Bowl winning quarterbacks found in database.");
         }
     }
 
@@ -235,126 +235,125 @@ public class Menu {
      * returns the quarterback with the most interceptions
      */
     public void MenuMostInterceptions() {
-        String mostIntcptQB = null;                                                     // initializing a variable to store the player name to display later
-        int maxIntcpt = -1;                                                             // initializing a variable to store the amount of interceptions to display later
+        HashMap<String,HashMap<String,Statistics>> allTeams = data.getAllTeams();      // storing all teams
+        List<QuarterBack> allQBs = new ArrayList<>();
 
-        HashMap<String, HashMap<String, Statistics>> teams = data.getAllTeams();
-        if (teams.isEmpty()) {
-            System.out.println("No teams found");
-            return;
-        }
-
-        for (Map.Entry<String, HashMap<String, Statistics>> team : teams.entrySet()) {          // iterating through the teams in the database
-            String teamName = team.getKey();
-            HashMap<String, Statistics> teamPlayers = team.getValue();                          // storing the players of the team into an array
-            if (teamPlayers.isEmpty()) {
-                System.out.println("No players found for team " + teamName);                    // display message for an empty team
-                continue;
-            }
-            for (Map.Entry<String, Statistics> player : teamPlayers.entrySet()) {               // iterating through th players
-                String playerName = player.getKey();                                            // getting players
-                Statistics stats = player.getValue();                                           // getting stats
+        //collect all quarterbacks and their passing yards
+        for (String team : allTeams.keySet()) {
+            HashMap<String, Statistics> teamPlayers = allTeams.get(team);
+            for (String playerName : teamPlayers.keySet()) {
+                Statistics stats = teamPlayers.get(playerName);
                 if (stats != null) {
-                    int intercepts = stats.getInterceptionsThrown();                            // storing the number of intercepts into a variable
-                    if (intercepts > maxIntcpt) {                                               // checking if the number of intercepts is the largest
-                        maxIntcpt = intercepts;                                                 // replacing the maximum value
-                        mostIntcptQB = playerName + " from Team " + team;                       // replacing the player designated to the value
-                    }
+                    QuarterBack qb = new QuarterBack(team, playerName);
+                    qb.setStats(stats);
+                    allQBs.add(qb);
                 }
             }
         }
 
-        if (mostIntcptQB != null) {
-            System.out.println("Quarterback with the most interceptions thrown:");              // displaying output
-            System.out.println(mostIntcptQB + " - Interceptions: " + maxIntcpt);
+        //sort by passing yards by descending order
+        allQBs.sort(QuarterbackComparator.byInterceptions().reversed());
+
+        System.out.println("Top Quarterback by Interceptions:");
+
+
+        //display top quarterback or all if less than 5 exist
+        int count = Math.min(1, allQBs.size());
+        //error handling if no QB stat is entered
+        if (count == 0) {
+            System.out.println("No Quarterbacks found");
         } else {
-            System.out.println("No data available for interceptions");                  // displaying a message when data is unavailable
+            for (int i = 0; i < count; i++) {
+                QuarterBack qb = allQBs.get(i);
+                System.out.printf("%d. %s (%s) - %,d Interceptions\n",
+                        i+1,
+                        qb.getPlayerName(),
+                        qb.getTeamName(),
+                        qb.getStats().getPassingYards());
+            }
         }
     }
 
 
     public void MenuViewQuarterbacksWhoWentToSameCollege() {
-        String teamName = getTeamName();
-        if (!data.checkTeamExists(teamName)) {
-            System.out.println("Team " + teamName + " is not entered.");
+        System.out.print("Enter College Name: ");
+        String collegeName = SCANNER.nextLine();
+        if (collegeName == null) {
+            System.out.println("Invalid College Name");
             return;
         }
 
-        HashMap<String, Statistics> teamPlayers = data.getTeamPlayer(teamName);
-        if (teamPlayers.isEmpty() || teamPlayers == null) {
-            System.out.println("No players found in team " + teamName);
-            return;
-        }
+        HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();      // storing all teams
+        List<QuarterBack> allQBs = new ArrayList<>();
 
-        System.out.print("Enter the college name for quarterbacks: ");
-        String collegeName = SCANNER.nextLine().trim();
-        boolean foundQuarterbacks = false;
-
-        for (Map.Entry<String, Statistics> player : teamPlayers.entrySet()) {
-            String playerName = player.getKey();
-            Statistics stats = player.getValue();
-            String playerCollege = stats.getCollege();
-            if (playerCollege != null && playerCollege.equalsIgnoreCase(collegeName)) {
-                System.out.println(playerName + " went to " + collegeName);
-                foundQuarterbacks = true;
+        for (String team : allTeams.keySet()) {
+            HashMap<String, Statistics> teamPlayers = allTeams.get(team);
+            for (String playerName : teamPlayers.keySet()) {
+                Statistics stats = teamPlayers.get(playerName);
+                if (stats != null) {
+                    if (stats.getCollege().equalsIgnoreCase(collegeName)) {
+                        QuarterBack qb = new QuarterBack(team, playerName);
+                        qb.setStats(stats);
+                        allQBs.add(qb);
+                    }
+                }
             }
-
         }
-        if (!foundQuarterbacks) {
-            System.out.println("No quarterbacks found from " + collegeName + " on team " + teamName);
+
+        if (allQBs.isEmpty()) {
+            System.out.println("No Quarterbacks found from college " + collegeName);
+        } else {
+            System.out.println("Quarterbacks from " + collegeName + ":");
+            for (QuarterBack qb : allQBs) {
+                System.out.printf(
+                        "- %s (%s)%n",
+                        qb.getPlayerName(),
+                        qb.getTeamName());
+            }
         }
     }
 
     public void MenuTop5Quarterbacks() {
-        String teamName = getTeamName();
-        if (!data.checkTeamExists(teamName)) {
-            System.out.println("Team " + teamName + " does not exist.");
-            return;
-        }
+        //get all quarterbacks with their passing yards
+        HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
+        List<QuarterBack> allQBs = new ArrayList<>();
 
-        HashMap<String, Statistics> teamPlayers = data.getTeamPlayer(teamName);
-        if (teamPlayers.isEmpty()) {
-            System.out.println("No players found for team " + teamName);
-            return;
-        }
-
-        System.out.println("By Which Category:\n1. Career Wins\n2. Latest Season Wins");
-        int choice = Integer.parseInt(SCANNER.nextLine().trim());
-
-        // Prepare list of QuarterBack objects with stats
-        List<QuarterBack> qbs = new ArrayList<>();
-        for (String playerName : teamPlayers.keySet()) {
-            Statistics stats = data.getPlayerStatistics(teamName, playerName);
-            QuarterBack qb = new QuarterBack(teamName, playerName);
-            qb.setStats(stats); // Set stats explicitly
-            qbs.add(qb);
-        }
-
-        // Define comparator based on user choice
-        Comparator<QuarterBack> comparator;
-        if (choice == 1) {
-            comparator = QuarterbackComparator.byCareerWins().reversed();
-        } else {
-            comparator = ((Comparator<QuarterBack>) (qb1, qb2) -> Integer.compare(
-                    qb1.getStats().getLatestSeasonWins(),
-                    qb2.getStats().getLatestSeasonWins()
-            )).reversed();
-        }
-
-        // Sort and display
-        qbs.sort(comparator);
-        System.out.println("Top 5 Quarterbacks:");
-        for (int i = 0; i < Math.min(5, qbs.size()); i++) {
-            QuarterBack qb = qbs.get(i);
-            int wins;
-            if (choice == 1) {
-                wins = qb.getStats().getCareerWins();
-            } else {
-                wins = qb.getStats().getLatestSeasonWins();
+        //collect all quarterbacks and their passing yards
+        for (String teamName : allTeams.keySet()) {
+            HashMap<String, Statistics> teamPlayers = allTeams.get(teamName);
+            for (String playerName : teamPlayers.keySet()) {
+                Statistics stats = teamPlayers.get(playerName);
+                if (stats != null) {
+                    QuarterBack qb = new QuarterBack(teamName, playerName);
+                    qb.setStats(stats);
+                    allQBs.add(qb);
+                }
             }
-            System.out.printf("%d. %s - Wins: %d%n", i+1, qb.getPlayerName(), wins);
+        }
+
+        //sort by passing yards by descending order
+        allQBs.sort(QuarterbackComparator.byPassingYards().reversed());
+
+        System.out.println("Top 5 Quarterbacks by Passing Yards:\n");
+
+
+        //display top 5 or all if less than 5 exist
+        int count = Math.min(5, allQBs.size());
+        //error handling if no QB stat is entered
+        if (count == 0) {
+            System.out.println("No Quarterbacks found");
+        } else {
+            for (int i = 0; i < count; i++) {
+                QuarterBack qb = allQBs.get(i);
+                System.out.printf("%d. %s (%s) - %,d yards\n",
+                        i+1,
+                        qb.getPlayerName(),
+                        qb.getTeamName(),
+                        qb.getStats().getPassingYards());
+            }
         }
     }
+
 
     public void MenuViewInjuredQuarterbacks() {
         String teamName = getTeamName();
@@ -473,32 +472,42 @@ public class Menu {
      * returns the player with the most sacks
      */
     public void MenuMostSacked(){
-        String mostSackedQB = null;                                                 // initializing variables
-        int maxSacks = -1;
-        String teamName = null;
-        HashMap<String,HashMap<String,Statistics>> teams = data.getAllTeams();      // storing all teams
+        HashMap<String,HashMap<String,Statistics>> allTeams = data.getAllTeams();      // storing all teams
+        List<QuarterBack> allQBs = new ArrayList<>();
 
-        for (String team : teams.keySet()) {                                        // iterating through the teams
-            HashMap<String,Statistics> players = teams.get(team);                   // storing the players from the team
-            for (String player : players.keySet()){                                 // iterating through the players
-                Statistics stats = players.get(player);                             // storing the statistics of every player
-                if (stats != null){
-                    int sacks = stats.getTimesSacked();                             // pulling the stats for sacks
-                    if (sacks > maxSacks){                                          // replacing for the max number of sacks
-                        maxSacks = sacks;
-                        teamName = team;
-                        mostSackedQB = player;
-                    }
+        //collect all quarterbacks and their passing yards
+        for (String team : allTeams.keySet()) {
+            HashMap<String, Statistics> teamPlayers = allTeams.get(team);
+            for (String playerName : teamPlayers.keySet()) {
+                Statistics stats = teamPlayers.get(playerName);
+                if (stats != null) {
+                    QuarterBack qb = new QuarterBack(team, playerName);
+                    qb.setStats(stats);
+                    allQBs.add(qb);
                 }
             }
         }
 
-        if (mostSackedQB != null){                                                  // display result
-            System.out.println("Quarterback who has been sacked the most: ");
-            System.out.println(mostSackedQB + " from " + teamName + " : " + maxSacks + " sacks");
-        }
-        else {                                                                      // display message for no data
-            System.out.println("No data available for sacks.");
+        //sort by passing yards by descending order
+        allQBs.sort(QuarterbackComparator.bySacks().reversed());
+
+        System.out.println("Top Quarterback by Sacks:");
+
+
+        //display top quarterback or all if less than 5 exist
+        int count = Math.min(1, allQBs.size());
+        //error handling if no QB stat is entered
+        if (count == 0) {
+            System.out.println("No Quarterbacks found");
+        } else {
+            for (int i = 0; i < count; i++) {
+                QuarterBack qb = allQBs.get(i);
+                System.out.printf("%d. %s (%s) - %,d Sacks\n",
+                        i+1,
+                        qb.getPlayerName(),
+                        qb.getTeamName(),
+                        qb.getStats().getPassingYards());
+            }
         }
     }
 

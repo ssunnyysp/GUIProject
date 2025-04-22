@@ -24,6 +24,11 @@ public class QuarterBack extends Player {
         return returnPlayerName();
     }
 
+    public String getTeamName() {
+        return teamName;
+    }
+
+
     /**
      * Returns a string representation of the QuarterBack object.
      * @return A formatted string displaying the quarterback's team name.
