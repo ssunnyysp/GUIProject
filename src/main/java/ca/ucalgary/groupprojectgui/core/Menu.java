@@ -286,7 +286,7 @@ public class Menu {
     public void MenuViewQuarterbacksWhoWentToSameCollege() {
         System.out.print("Enter College Name: ");
         String collegeName = SCANNER.nextLine();
-        if (collegeName == null) {
+        if (collegeName == null || collegeName.isBlank()) {
             System.out.println("Invalid College Name");
             return;
         }
@@ -295,9 +295,9 @@ public class Menu {
         List<QuarterBack> allQBs = new ArrayList<>();
 
         for (String team : allTeams.keySet()) {
-            HashMap<String, Statistics> teamPlayers = allTeams.get(team);
-            for (String playerName : teamPlayers.keySet()) {
-                Statistics stats = teamPlayers.get(playerName);
+            HashMap<String, Statistics> players = allTeams.get(team);
+            for (String playerName : players.keySet()) {
+                Statistics stats = players.get(playerName);
                 if (stats != null) {
                     if (stats.getCollege().equalsIgnoreCase(collegeName)) {
                         QuarterBack qb = new QuarterBack(team, playerName);
@@ -311,12 +311,10 @@ public class Menu {
         if (allQBs.isEmpty()) {
             System.out.println("No Quarterbacks found from college " + collegeName);
         } else {
+            allQBs.sort(QuarterbackComparator.byCollege().reversed());
             System.out.println("Quarterbacks from " + collegeName + ":");
             for (QuarterBack qb : allQBs) {
-                System.out.printf(
-                        "- %s (%s)%n",
-                        qb.getPlayerName(),
-                        qb.getTeamName());
+                System.out.printf("- %s (%s)%n",qb.getPlayerName(),qb.getTeamName());
             }
         }
     }
