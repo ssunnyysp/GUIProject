@@ -27,6 +27,11 @@ public class QuarterbackComparator implements Comparator<QuarterBack> {
         return Comparator.comparingInt(qb -> qb.getStats().getCareerWins());
     }
 
+    public static Comparator<QuarterBack> bySacks() {
+        return Comparator.comparingInt(qb -> qb.getStats().getTimesSacked());
+    }
+
+
     /**
      * Returns a comparator that sorts quarterbacks by passing yards.
      * @return Comparator for sorting by passing yards.

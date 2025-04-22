@@ -41,7 +41,7 @@ public class FileLoader {
                 int completedPasses = Integer.parseInt(values[10]);
                 int interceptionsThrown = Integer.parseInt(values[11]);
                 int timesSacked = Integer.parseInt(values[12]);
-                double yardsPerAttempt = Double.parseDouble(values[13]);
+                float yardsPerAttempt = Float.parseFloat(values[13]);
                 int longestPass = Integer.parseInt(values[14]);
                 int latestSeasonWins = Integer.parseInt(values[15]);
                 int careerWins = Integer.parseInt(values[16]);
