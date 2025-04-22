@@ -160,7 +160,7 @@ public class Menu {
         //landing/default page for the superbowl winners
         System.out.println("Super Bowl Winning Quarterbacks:\n");
 
-        boolean foundWinners = false;
+        List<QuarterBack> winners = new ArrayList<>();
 
         //gets all teams and players from the data
         HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
@@ -173,17 +173,25 @@ public class Menu {
 
                 //checks and displays player name and team if player has won at least one Super Bowl
                 if (stats != null && stats.getSuperBowlsWon() > 0) {
-                    System.out.printf("%s (%s) - %d Super Bowl(s) won\n",
-                            playerName,
-                            teamName,
-                            stats.getSuperBowlsWon());
-                    foundWinners = true;
+                    QuarterBack qb = new QuarterBack(teamName, playerName);
+                    qb.setStats(stats);
+                    winners.add(qb);
                 }
             }
         }
         //scenerio where no winning QBs entered in data
-        if (!foundWinners) {
+        if (winners.isEmpty()) {
             System.out.println("No Super Bowl winning quarterbacks found in database.");
+            return;
+        }
+
+        winners.sort(QuarterbackComparator.bySuperBowls().reversed());
+
+        for (QuarterBack qb : winners) {
+            System.out.println("%s (%s) - %d Super Bowl(s) won\n");
+            qb.getPlayerName();
+            qb.getTeamName();
+            qb.getStats().getSuperBowlsWon();
         }
     }
 
