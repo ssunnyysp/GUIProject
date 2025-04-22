@@ -19,13 +19,7 @@ public class QuarterbackComparator implements Comparator<QuarterBack> {
         return o1.getPlayerName().compareTo(o2.getPlayerName());
     }
 
-    /**
-     * Returns a comparator that sorts quarterbacks by career wins.
-     * @return Comparator for sorting by career wins.
-     */
-    public static Comparator<QuarterBack> byCareerWins() {
-        return Comparator.comparingInt(qb -> qb.getStats().getCareerWins());
-    }
+
 
     public static Comparator<QuarterBack> bySacks() {
         return Comparator.comparingInt(qb -> qb.getStats().getTimesSacked());
@@ -48,21 +42,6 @@ public class QuarterbackComparator implements Comparator<QuarterBack> {
         };
     }
 
-    /**
-     * Returns a comparator that sorts quarterbacks by passing touchdowns.
-     * @return Comparator for sorting by passing touchdowns.
-     */
-    public static Comparator<QuarterBack> byTouchdowns() {
-        return new Comparator<QuarterBack>() {
-            @Override
-            public int compare(QuarterBack qb1, QuarterBack qb2) {
-                return Integer.compare(
-                        qb1.getStats().getPassingTouchdowns(),
-                        qb2.getStats().getPassingTouchdowns()
-                );
-            }
-        };
-    }
 
     /**
      * Returns a comparator that sorts quarterbacks by interceptions thrown.
