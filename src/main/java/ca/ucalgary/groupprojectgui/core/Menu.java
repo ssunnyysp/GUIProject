@@ -37,7 +37,7 @@ public class Menu {
         options.add("View Quarterbacks who have won a Superbowl");
         options.add("View Quarterbacks with the same Jersey Number");
         options.add("View Quarterback with Most Interceptions Thrown");
-        options.add("View Quarterback who has been sacked the most");
+        options.add("View Quarterback with Most Times Sacked");
         options.add("Load");
         options.add("Save");
     }
