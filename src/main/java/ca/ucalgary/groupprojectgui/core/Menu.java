@@ -160,7 +160,7 @@ public class Menu {
         //landing/default page for the superbowl winners
         System.out.println("Super Bowl Winning Quarterbacks:\n");
 
-        boolean foundWinners = false; //Sets a variable for loop function
+        List<QuarterBack> winners = new ArrayList<>();
 
         //gets all teams and players from the data
         HashMap<String, HashMap<String, Statistics>> allTeams = data.getAllTeams();
@@ -175,17 +175,25 @@ public class Menu {
 
                 //checks and displays player name and team if player has won at least one Super Bowl
                 if (stats != null && stats.getSuperBowlsWon() > 0) {
-                    System.out.printf("%s (%s) - %d Super Bowl(s) won\n",
-                            playerName,
-                            teamName,
-                            stats.getSuperBowlsWon());
-                    foundWinners = true;
+                    QuarterBack qb = new QuarterBack(teamName, playerName);
+                    qb.setStats(stats);
+                    winners.add(qb);
                 }
             }
         }
         //scenerio where no winning QBs entered in data
-        if (!foundWinners) {
+        if (winners.isEmpty()) {
             System.out.println("No Super Bowl winning quarterbacks found in database.");
+            return;
+        }
+
+        winners.sort(QuarterbackComparator.bySuperBowls().reversed());
+
+        for (QuarterBack qb : winners) {
+            System.out.println("%s (%s) - %d Super Bowl(s) won\n");
+            qb.getPlayerName();
+            qb.getTeamName();
+            qb.getStats().getSuperBowlsWon();
         }
     }
 
@@ -195,11 +203,14 @@ public class Menu {
     public void MenuViewSameJerseyNumber() {
         HashMap<Integer, List<QuarterBack>> jerseyMap = new HashMap<>();                    // creating a HashMap with the jerseys
         HashMap<String, HashMap<String, Statistics>> teams = data.getAllTeams();            // getting all the teams
+
         for (String team : teams.keySet()) {                                                // iterating through the teams
             HashMap<String, Statistics> players = data.getTeamPlayer(team);                 // creating a HashMap for players
+
             if (players != null) {
-                for (String player : teams.keySet()) {                                      // iterating through the players
+                for (String player : players.keySet()) {                                      // iterating through the players
                     Statistics stats = players.get(player);                                 // getting each player's stats
+
                     if (stats != null) {
                         QuarterBack newQB = new QuarterBack(team,player);                   // creating quarterback objects for each player
                         newQB.setStats(stats);                                              // storing their stats
@@ -226,6 +237,7 @@ public class Menu {
         System.out.println("\n Players with the same jersey: ");
         for (int jersey : sameJersey) {                                                     // iterating through the duplicates
             List<QuarterBack> qbJersey = jerseyMap.get(jersey);
+            qbJersey.sort(new QuarterbackComparator());
             System.out.println("\n Jersey number " + jersey + " : ");                       // header for duplicate outputs
             for (QuarterBack qb : qbJersey) {
                 System.out.println(qb.getPlayerName());                                     // displaying duplicate jersey number players
@@ -288,7 +300,7 @@ public class Menu {
         //Asks user for the college name to look for
         System.out.print("Enter College Name: ");
         String collegeName = SCANNER.nextLine();
-        if (collegeName == null) { //Handles any chases where input is null/empty
+        if (collegeName == null || collegeName.isBlank()) {
             System.out.println("Invalid College Name");
             return;
         }
@@ -298,14 +310,14 @@ public class Menu {
 
         //Iterates through all teams
         for (String team : allTeams.keySet()) {
-            HashMap<String, Statistics> teamPlayers = allTeams.get(team); //Gets all players from team
-            for (String playerName : teamPlayers.keySet()) { //Iterates though all players
-                Statistics stats = teamPlayers.get(playerName); //Gets players statistics
-                if (stats != null) { //Checks if statistics is null/empty
-                    if (stats.getCollege().equalsIgnoreCase(collegeName)) { //Checks if the players college matches the users inputted college
-                        QuarterBack qb = new QuarterBack(team, playerName); //Creates new quarterback object
-                        qb.setStats(stats); //Adds stats
-                        allQBs.add(qb); //Adds quarterback to list
+            HashMap<String, Statistics> players = allTeams.get(team);
+            for (String playerName : players.keySet()) {
+                Statistics stats = players.get(playerName);
+                if (stats != null) {
+                    if (stats.getCollege().equalsIgnoreCase(collegeName)) {
+                        QuarterBack qb = new QuarterBack(team, playerName);
+                        qb.setStats(stats);
+                        allQBs.add(qb);
                     }
                 }
             }
@@ -313,14 +325,12 @@ public class Menu {
 
         //Handles any case where no quarterback from the given college is found
         if (allQBs.isEmpty()) {
-            System.out.println("No Quarterbacks found from college " + collegeName); //Outputs message
-        } else { //Handles any case where quarterback from given college is found
+            System.out.println("No Quarterbacks found from college " + collegeName);
+        } else {
+            allQBs.sort(QuarterbackComparator.byCollege().reversed());
             System.out.println("Quarterbacks from " + collegeName + ":");
-            for (QuarterBack qb : allQBs) { //Iterates thought all quarterbacks found, outputting there name and NFL team name
-                System.out.printf(
-                        "- %s (%s)%n",
-                        qb.getPlayerName(),
-                        qb.getTeamName());
+            for (QuarterBack qb : allQBs) {
+                System.out.printf("- %s (%s)%n",qb.getPlayerName(),qb.getTeamName());
             }
         }
     }
