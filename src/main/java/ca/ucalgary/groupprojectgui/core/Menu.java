@@ -201,11 +201,14 @@ public class Menu {
     public void MenuViewSameJerseyNumber() {
         HashMap<Integer, List<QuarterBack>> jerseyMap = new HashMap<>();                    // creating a HashMap with the jerseys
         HashMap<String, HashMap<String, Statistics>> teams = data.getAllTeams();            // getting all the teams
+
         for (String team : teams.keySet()) {                                                // iterating through the teams
             HashMap<String, Statistics> players = data.getTeamPlayer(team);                 // creating a HashMap for players
+
             if (players != null) {
-                for (String player : teams.keySet()) {                                      // iterating through the players
+                for (String player : players.keySet()) {                                      // iterating through the players
                     Statistics stats = players.get(player);                                 // getting each player's stats
+
                     if (stats != null) {
                         QuarterBack newQB = new QuarterBack(team,player);                   // creating quarterback objects for each player
                         newQB.setStats(stats);                                              // storing their stats
@@ -232,6 +235,7 @@ public class Menu {
         System.out.println("\n Players with the same jersey: ");
         for (int jersey : sameJersey) {                                                     // iterating through the duplicates
             List<QuarterBack> qbJersey = jerseyMap.get(jersey);
+            qbJersey.sort(new QuarterbackComparator());
             System.out.println("\n Jersey number " + jersey + " : ");                       // header for duplicate outputs
             for (QuarterBack qb : qbJersey) {
                 System.out.println(qb.getPlayerName());                                     // displaying duplicate jersey number players
