@@ -28,23 +28,27 @@ public class Statistics {
      * Enum to assign specific index numbers to each statistic.
      * This helps when working with CSV files and avoids "magic numbers."
      */
-    public enum csv_columns {
-        team_name(0), player_name(1), date_of_birth(2), college(3), jersey_number(4),
-        games_played(5), seasons_played(6), teams_played_for(7), passing_yards(8),
-        passing_touchdowns(9), completed_passes(10), interceptions_thrown(11),
-        times_sacked(12), yards_per_attempt(13), longest_pass(14),
-        latest_season_wins(15), career_wins(16), playoff_appearances(17),
-        super_bowls_won(18), is_injured(19);
-
-        private final int index;
-
-        csv_columns(int index) {
-            this.index = index;
-        }
-
-        public int index() {
-            return index;
-        }
+    public enum csvColumns {
+        TEAM_NAME,
+        PLAYER_NAME,
+        DATE_OF_BIRTH,
+        COLLEGE,
+        JERSEY_NUMBER,
+        GAMES_PLAYED,
+        SEASONS_PLAYED,
+        TEAMS_PLAYED,
+        PASSING_YARDS,
+        PASSING_TOUCHDOWNS,
+        COMPLETED_PASSES,
+        INTERCEPTIONS_THROWN,
+        TIMES_SACKED,
+        AVERAGE_YARDS,
+        LONGEST_COMPLETED_PASS,
+        LATEST_SEASON_WINS,
+        CAREER_WINS,
+        PLAYOFF_APPEARANCES,
+        SUPER_BOWLS_WON,
+        INJURED;
     }
 
     /**

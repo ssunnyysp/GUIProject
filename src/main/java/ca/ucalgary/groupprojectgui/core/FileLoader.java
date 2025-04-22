@@ -4,6 +4,9 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
+import static ca.ucalgary.groupprojectgui.core.Statistics.csvColumns.*;
+
+
 public class FileLoader {
 
     public static Data load(String fileName) {
@@ -28,26 +31,26 @@ public class FileLoader {
                 String[] values = line.split(",");
 
                 // Extract data from the CSV line
-                String teamName = values[0];
-                String playerName = values[1];
-                String dateOfBirth = values[2];
-                String college = values[3];
-                int jerseyNumber = Integer.parseInt(values[4]);
-                int gamesPlayed = Integer.parseInt(values[5]);
-                int seasonsPlayed = Integer.parseInt(values[6]);
-                int teamsPlayedFor = Integer.parseInt(values[7]);
-                int passingYards = Integer.parseInt(values[8]);
-                int passingTouchdowns = Integer.parseInt(values[9]);
-                int completedPasses = Integer.parseInt(values[10]);
-                int interceptionsThrown = Integer.parseInt(values[11]);
-                int timesSacked = Integer.parseInt(values[12]);
-                float yardsPerAttempt = Float.parseFloat(values[13]);
-                int longestPass = Integer.parseInt(values[14]);
-                int latestSeasonWins = Integer.parseInt(values[15]);
-                int careerWins = Integer.parseInt(values[16]);
-                int playoffAppearances = Integer.parseInt(values[17]);
-                int superBowlsWon = Integer.parseInt(values[18]);
-                String isInjured = values[19];
+                String teamName = values[TEAM_NAME.ordinal()];
+                String playerName = values[PLAYER_NAME.ordinal()];
+                String dateOfBirth = values[DATE_OF_BIRTH.ordinal()];
+                String college = values[COLLEGE.ordinal()];
+                int jerseyNumber = Integer.parseInt(values[JERSEY_NUMBER.ordinal()]);
+                int gamesPlayed = Integer.parseInt(values[GAMES_PLAYED.ordinal()]);
+                int seasonsPlayed = Integer.parseInt(values[SEASONS_PLAYED.ordinal()]);
+                int teamsPlayedFor = Integer.parseInt(values[TEAMS_PLAYED.ordinal()]);
+                int passingYards = Integer.parseInt(values[PASSING_YARDS.ordinal()]);
+                int passingTouchdowns = Integer.parseInt(values[PASSING_TOUCHDOWNS.ordinal()]);
+                int completedPasses = Integer.parseInt(values[COMPLETED_PASSES.ordinal()]);
+                int interceptionsThrown = Integer.parseInt(values[INTERCEPTIONS_THROWN.ordinal()]);
+                int timesSacked = Integer.parseInt(values[TIMES_SACKED.ordinal()]);
+                float yardsPerAttempt = Float.parseFloat(values[AVERAGE_YARDS.ordinal()]);
+                int longestPass = Integer.parseInt(values[LONGEST_COMPLETED_PASS.ordinal()]);
+                int latestSeasonWins = Integer.parseInt(values[LATEST_SEASON_WINS.ordinal()]);
+                int careerWins = Integer.parseInt(values[CAREER_WINS.ordinal()]);
+                int playoffAppearances = Integer.parseInt(values[PLAYOFF_APPEARANCES.ordinal()]);
+                int superBowlsWon = Integer.parseInt(values[SUPER_BOWLS_WON.ordinal()]);
+                String isInjured = values[INJURED.ordinal()];
 
                 // Create a Statistics object
                 Statistics stats = new Statistics(
