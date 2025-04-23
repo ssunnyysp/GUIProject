@@ -52,11 +52,14 @@ public class MainController {
         alert.setHeaderText("Message"); //Sets the header of the popup window
         //Adds the main content to the popup window
         alert.setContentText("""
-                Author: Dakshveer Singh (TUT 8), Sunny Singh (TUT 3), & Jasnam Singh (TUT 3)
-                
+                Author: 
+                Dakshveer Singh (TUT 8): dakshveer.singh1@ucalgary.ca,
+                Sunny Singh (TUT 3): sunny.singh1@ucalgary.ca,
+                & Jasnam Singh (TUT 3): jasnam.singh@ucalgary.ca
+               
                 Date: April 14, 2025
                 Class: CPSC 233
-                
+               
                 This GUI is a NFL Quarterback tracker able to save and load files along with taking inputs from user.""");
         alert.showAndWait(); //Shows the alert and waits for user to close it
     }

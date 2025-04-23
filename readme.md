@@ -15,9 +15,16 @@ Step 2: Open the command line by entering 'cmd'
 in the files explorer window above the folders where it currently shows the directory path.  
 Step 3: Copy and paste the above line of code in one full line into the terminal and press enter.
 
-# How to interact with it  
-On the left side of the GUI are options that you can use to add data about quarterbacks
-including adding new quarterbacks as well as their statistics and team name.  
-On the right side of the GUI, you can view the different types of statistics based on the 
-amount and type of data inputted into the tracker.
+# How to interact with it (GUI)
+To launch the GUI, run the program from the file called "MainGUI." 
+
+Once loaded, on the left side of the GUI are options that you can use to add data, including teams, quarterbacks, and statistical data.
+On the right side of the GUI, you can view the different types of statistics based on different criteria, including the 8 special functions.
+
+On the top right of the GUI, under the "File" option, there are two possible there are options to choose from. First is Load File, where the user can choose a correctly formatted .csv file to load in from within their computer. 
+On the other hand, user can choose Save, which allows the user to save the data they have inputted into a .csv file while also choosing its location.
+
+As for launching from "Main," inputting data is all the same, along with the 8 special functions.
+As for loading, users must type in the name of the formatted file followed by .csv. Additionally, as for saving, users must type the name of the file they want to create followed by .csv.
+
 
