@@ -1,10 +1,26 @@
 # Information
 Program: NFL Quarterback Tracker  
-Authors: Dakshveer Singh (TUT 8), Sunny Singh (TUT 3), & Jasnam Singh (TUT 3)  
-
+Authors: Dakshveer Singh (TUT 8), 
+Sunny Singh (TUT 3),\
+& Jasnam Singh (TUT 3)
 
 # What it does  
 This GUI is a NFL Quarterback tracker able to save and load files along with taking inputs from user.  
+
+# Class Information (Basic)
+Data: Stores all statistical data, including teams, players, and stats\
+Player: Abstract parent class\
+QuarterBack: Child class to Player\
+QuarterBackComparator: Methods that compare objects\
+Statistics: Getter methods for stats\
+FileLoader: Loads in files (.csv only)\
+FileSaver: Saves files (.csv only)\
+Main: Launches program\
+Menu: Interactions with main to handle any user input\
+MainGUI: Launches GUI\
+MainController: Interacts with GUI to handle user inputs\
+
+
 
 # How to run it  
 java --module-path "C:\Program Files\Java\javafx-sdk-24\lib" --add-modules javafx.controls,javafx.fxml -jar GroupProject-GUi.jar  
