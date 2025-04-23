@@ -1,37 +1,40 @@
 package ca.ucalgary.groupprojectgui.core;
 
 /**
- * This class represents a QuarterBack, which is a specialized type of Player (Inheritance/Extends)
+ * This is a Quarterback class, a specialized type of Player (Inheritance/Extends)
  */
 public class QuarterBack extends Player {
-    private String teamName; // Stores the name of the team the quarterback belongs to
+    private String teamName; // Stores the team name
 
     /**
-     * Constructor to initialize a QuarterBack with a team name and player name.
-     * @param teamName   The name of the team the quarterback plays for.
-     * @param playerName The name of the quarterback.
+     * This is a constructor that initializes a Quarterback with the players name and team
+     * @param teamName   The Quarterbacks team
+     * @param playerName The Quarterbacks name
      */
     public QuarterBack(String teamName, String playerName) {
-        super(playerName); // Calls the constructor of the Player class
-        this.teamName = teamName;
+        super(playerName); //Calls on the Player class (Parent) to initialize player name
+        this.teamName = teamName; //Initializes team name
     }
 
     /**
-     * Returns the player's name by calling the inherited method from Player.
-     * @return The quarterback's name.
+     * This method returns the Quarterbacks name
+     * @return The quarterback's name
      */
     public String getPlayerName() {
-        return returnPlayerName();
+        return super.getPlayerName(); //Calls the inherited method from Player
     }
-
-    public String getTeamName() {
-        return teamName;
-    }
-
 
     /**
-     * Returns a string representation of the QuarterBack object.
-     * @return A formatted string displaying the quarterback's team name.
+     * THis method returns the Quarterbacks team
+     * @return The quarterback's team
+     */
+    public String getTeamName() {
+        return teamName; //Returns team name
+    }
+
+    /**
+     * Returns a string representation of the Quarterback object
+     * @return A formatted string displaying the quarterback's name and team
      */
     @Override
     public String toString() {
@@ -41,23 +44,22 @@ public class QuarterBack extends Player {
     }
 
     /**
-     * Compares this QuarterBack object to another object for equality.
-     * Two quarterbacks are considered equal if they belong to the same team and have the same name.
-     * @param o The object to compare with.
-     * @return true if both objects are equal, false otherwise.
+     * Compares Quarterback objects to another object to check if there are equal
+     * @param o The object to compare with
+     * @return true if both objects are equal, otherwise false
      */
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true; // Check if the objects are the same reference
-        if (o == null || getClass() != o.getClass()) return false; // Ensure the object is of the same class
+        if (this == o) return true; //Checks if the objects are the same reference
+        if (o == null || getClass() != o.getClass()) return false; //Checks if the object is of the same class
         QuarterBack that = (QuarterBack) o;
-        return teamName.equals(that.teamName) &&
+        return teamName.equals(that.teamName) && //Checks if player name and team name are equal
                 getPlayerName().equals(that.getPlayerName());
     }
 
     /**
-     * Generates a hash code for the QuarterBack object.
-     * @return The hash code computed based on the team name and player name.
+     * Generates a hash code for the Quarterback object
+     * @return The hash code based on the team name and player name
      */
     @Override
     public int hashCode() {
@@ -65,9 +67,8 @@ public class QuarterBack extends Player {
     }
 
     /**
-     * Retrieves the statistics associated with the quarterback.
-     * This method overrides getStats from the Player class but simply calls the superclass method.
-     * @return The statistics of the quarterback.
+     * This method overrides getStats from the Player class by simply calling the superclass method
+     * @return The statistics of the quarterback
      */
     @Override
     public Statistics getStats() {

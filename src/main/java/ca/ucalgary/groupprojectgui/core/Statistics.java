@@ -1,10 +1,10 @@
 package ca.ucalgary.groupprojectgui.core;
 
 /**
- * This class stores and manages statistics for all quarterbacks.
+ * This class stores and manages the statistical data for all teams and quarterbacks
  */
 public class Statistics {
-    // Quarterback's personal and career information
+    //Initializes the statistical data for the Quarterback's personal and career information
     private final String dateOfBirth;
     private final String college;
     private int jerseyNumber;
@@ -25,10 +25,10 @@ public class Statistics {
     private String isInjured;
 
     /**
-     * Enum to assign specific index numbers to each statistic.
-     * This helps when working with CSV files and avoids "magic numbers."
+     * This is an Enum used for defining the indexes within the .csv files (Reduced magic numbers)
      */
     public enum csvColumns {
+        //The position of the string represents its index (ie- TEAM_NAME index 0)
         TEAM_NAME,
         PLAYER_NAME,
         DATE_OF_BIRTH,
@@ -52,10 +52,10 @@ public class Statistics {
     }
 
     /**
-     * Default constructor that sets all stats to default values.
-     * This ensures the object is initialized without errors.
+     * This method is the constructor that sets all stats to default values
      */
     public Statistics() {
+        //Initializes the statistical data to default values
         this.dateOfBirth = null;
         this.college = null;
         this.jerseyNumber = 0;
@@ -77,12 +77,13 @@ public class Statistics {
     }
 
     /**
-     * Constructor that sets all statistics using provided values.
+     * This method is a constructor that sets all statistics using given parameters
      */
     public Statistics(String dateOfBirth, String college, int jerseyNumber, int gamesPlayed, int seasonsPlayed,
                       int teamsPlayedFor, int passingYards, int passingTouchdowns, int completedPasses,
                       int interceptionsThrown, int timesSacked, double averageYardsPerAttempt, int longestCompletedPass,
                       int latestSeasonWins, int careerWins, int playoffAppearances, int superBowlsWon, String isInjured) {
+        //Initializes statistical data
         this.dateOfBirth = dateOfBirth;
         this.college = college;
         this.jerseyNumber = jerseyNumber;
@@ -103,82 +104,154 @@ public class Statistics {
         this.isInjured = isInjured;
     }
 
-    // Getter methods to retrieve statistics
 
+    /**
+     * Getter method for data of birth
+     * @return data of birth
+     */
     public String getDateOfBirth() {
         return dateOfBirth;
     }
 
+    /**
+     * Getter method for jersey number
+     * @return jersey number
+     */
     public int getJerseyNumber() {
         return jerseyNumber;
     }
 
+    /**
+     * Getter method for games played
+     * @return games played
+     */
     public int getGamesPlayed() {
         return gamesPlayed;
     }
 
+    /**
+     * Getter method for seasons played
+     * @return seasons played
+     */
     public int getSeasonsPlayed() {
         return seasonsPlayed;
     }
 
+    /**
+     * Getter method for number of teams player for
+     * @return number of teams played for
+     */
     public int getTeamsPlayedFor() {
         return teamsPlayedFor;
     }
 
+    /**
+     * Getter method for passing yards
+     * @return passing yards
+     */
     public int getPassingYards() {
         return passingYards;
     }
 
+    /**
+     * Getter method for passing touchdowns
+     * @return passing touchdowns
+     */
     public int getPassingTouchdowns() {
         return passingTouchdowns;
     }
 
+    /**
+     * Getter method for number of completed passes
+     * @return number of completed passes
+     */
     public int getCompletedPasses() {
         return completedPasses;
     }
 
+    /**
+     * Getter method for interceptions thrown
+     * @return interceptions thrown
+     */
     public int getInterceptionsThrown() {
         return interceptionsThrown;
     }
 
+    /**
+     * Getter method for times sacked
+     * @return times sacked
+     */
     public int getTimesSacked() {
         return timesSacked;
     }
 
+    /**
+     * Getter method for average yards per attempt
+     * @return average yards per attempt
+     */
     public double getAverageYardsPerAttempt() {
         return averageYardsPerAttempt;
     }
 
+    /**
+     * Getter method for longest completed pass
+     * @return longest completed pass
+     */
     public int getLongestCompletedPass() {
         return longestCompletedPass;
     }
 
+    /**
+     * Getter method for latest season wins
+     * @return latest season wins
+     */
     public int getLatestSeasonWins() {
         return latestSeasonWins;
     }
 
+    /**
+     * Getter method for career wins
+     * @return career wins
+     */
     public int getCareerWins() {
         return careerWins;
     }
 
+    /**
+     * Getter method for playoff appearances
+     * @return play off appearances
+     */
     public int getPlayoffAppearances() {
         return playoffAppearances;
     }
 
+    /**
+     * Getter method for SuperBowls won
+     * @return superbowls won
+     */
     public int getSuperBowlsWon() {
         return superBowlsWon;
     }
 
+    /**
+     * Getter method for injury status
+     * @return injured status (Yes or No)
+     */
     public String isInjured() {
         return isInjured;
     }
 
+    /**
+     * Getter method for college
+     * @return college attended
+     */
     public String getCollege() {
         return college;
     }
 
     /**
-     * Converts the statistics object into a readable string format.
+     * Returns a string representation of the Statistics object
+     * @return A formatted string displaying statistics
      */
     @Override
     public String toString() {
