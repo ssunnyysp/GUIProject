@@ -1,48 +1,48 @@
 package ca.ucalgary.groupprojectgui.core;
 
 /**
- * This abstract class represents a generic player, storing their name and statistics.
+ * This abstract class represents a generic player, storing their name and statistics
  */
 public abstract class Player {
-    private String playerName; // Stores the player's name
-    private Statistics stats;  // Stores the player's statistical data
+    private String playerName; //Stores the player's name
+    private Statistics stats;  //Stores the player's statistics
 
     /**
-     * Constructor to initialize a player with a given name
-     * @param playerName The name of the player.
+     * This is a constructor that initializes a player with a given name
+     * @param playerName The player's name
      */
     public Player(String playerName) {
-        this.playerName = playerName;
-        this.stats = new Statistics();
+        this.playerName = playerName; //Initializes name
+        this.stats = new Statistics(); //Initializes the player statistics
     }
 
     /**
-     * Returns the player's name.
+     * This method returns the player's name.
      * @return The player's name.
      */
-    public String returnPlayerName() {
+    public String getPlayerName() {
         return playerName;
     }
 
     /**
-     * Returns the player's statistics
-     * @return The Statistics object associated with the player.
+     * This method returns the player's statistics
+     * @return The statistics of the player
      */
     public Statistics getStats() {
         return stats;
     }
 
     /**s
-     * Sets the player's statistics.
-     * @param stats The new Statistics object to be assigned to the player.
+     * Sets the player's statistics
+     * @param stats The statistical data to be assigned to the player
      */
     public void setStats(Statistics stats) {
         this.stats = stats;
     }
 
     /**
-     * Returns a string representation of the Player object.
-     * @return A formatted string displaying the player's name and statistics.
+     * Returns a string representation of the Player object
+     * @return A formatted string displaying the player's name and statistics
      */
     @Override
     public String toString() {

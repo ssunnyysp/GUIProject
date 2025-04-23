@@ -1,0 +1,14 @@
+Team,Player,DateOfBirth,College,JerseyNumber,GamesPlayed,SeasonsPlayed,TeamsPlayedFor,PassingYards,PassingTouchdowns,CompletedPasses,InterceptionsThrown,TimesSacked,YardsPerAttempt,LongestPass,LatestSeasonWins,CareerWins,PlayoffAppearances,SuperBowlsWon,Injured
+Patriots,Mac Jones,September 5 1998,Alabama,12,80,5,0,25000,190,2000,50,140,7.80,78,10,65,4,1,No
+Packers,Jordan Love,November 2 1998,USC,10,65,4,0,23000,150,1800,47,130,7.20,76,8,55,3,1,No
+Vikings,Kirk Cousins,August 19 1988,Michigan State,13,77,7,1,25000,185,2100,50,145,7.40,79,8,68,4,1,No
+Seahawks,Geno Smith,May 5 1990,West Virginia,14,70,6,1,24000,175,1950,48,135,7.60,82,9,60,4,1,No
+Seahawks,Tyler Huntley,March 15 1998,BYU,9,60,4,0,21000,170,1800,48,135,7.30,77,7,55,4,0,No
+Titans,Ryan Tannehill,July 27 1988,Texas A&M,14,85,6,2,26000,200,2200,55,150,8.20,81,9,70,5,0,No
+Raiders,Max,May 10 1990,1,10,1,1,1,1,1,1,1,1,1.00,1,1,1,1,1,No
+Raiders,John,null,null,0,0,0,0,0,0,0,0,0,0.00,0,0,0,0,0,null
+Ravens,Lamar Jackson,January 7 1997,Louisville,15,90,8,2,28000,220,2300,53,155,8.50,82,10,75,6,2,Yes
+Jets,Zach Wilson,August 3 1999,BYU,11,70,5,1,22000,165,1900,52,140,7.00,78,7,60,4,1,No
+Eagles,Jalen Hurts,August 7 1998,Oklahoma,16,95,8,1,27000,210,2200,52,150,8.00,85,12,75,7,3,No
+Broncos,Russell Wilson,November 29 1988,NC State,20,110,9,2,30000,230,2400,55,160,8.50,90,11,80,6,2,No
+Dolphins,Tua Tagovailoa,March 2 1998,Alabama,18,102,7,2,26000,205,2100,49,142,8.10,80,9,68,5,2,No

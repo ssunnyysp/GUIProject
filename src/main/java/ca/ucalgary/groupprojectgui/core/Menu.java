@@ -22,6 +22,7 @@ public class Menu {
         Menu.data = data;
     }
 
+
     private static final ArrayList<String> options = new ArrayList<>(); //Initializes a list to hold options
     static {
         //Appends the available options the user can choose from to the list
@@ -310,14 +311,14 @@ public class Menu {
 
         //Iterates through all teams
         for (String team : allTeams.keySet()) {
-            HashMap<String, Statistics> players = allTeams.get(team);
-            for (String playerName : players.keySet()) {
-                Statistics stats = players.get(playerName);
-                if (stats != null) {
-                    if (stats.getCollege().equalsIgnoreCase(collegeName)) {
-                        QuarterBack qb = new QuarterBack(team, playerName);
-                        qb.setStats(stats);
-                        allQBs.add(qb);
+            HashMap<String, Statistics> players = allTeams.get(team); //Gets players
+            for (String playerName : players.keySet()) { //Iterates through all players
+                Statistics stats = players.get(playerName); //Gets player stats
+                if (stats != null) { //Checks if stats is null/empty
+                    if (stats.getCollege().equalsIgnoreCase(collegeName)) { //Checks if the players college equals college given
+                        QuarterBack qb = new QuarterBack(team, playerName); //Creates new quarterback object
+                        qb.setStats(stats); //Adds stats
+                        allQBs.add(qb); //Adds quarterback to list
                     }
                 }
             }
@@ -327,10 +328,10 @@ public class Menu {
         if (allQBs.isEmpty()) {
             System.out.println("No Quarterbacks found from college " + collegeName);
         } else {
-            allQBs.sort(QuarterbackComparator.byCollege().reversed());
-            System.out.println("Quarterbacks from " + collegeName + ":");
-            for (QuarterBack qb : allQBs) {
-                System.out.printf("- %s (%s)%n",qb.getPlayerName(),qb.getTeamName());
+            allQBs.sort(QuarterbackComparator.byCollege().reversed()); //Order quarterbacks alphabetically
+            System.out.println("Quarterbacks from " + collegeName + ":"); //Outputs display message
+            for (QuarterBack qb : allQBs) { //Iterates thought quarterbacks
+                System.out.printf("- %s (%s)%n",qb.getPlayerName(),qb.getTeamName()); //Outputs quarterback, with name and NFL team
             }
         }
     }
